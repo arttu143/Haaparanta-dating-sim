@@ -328,7 +328,7 @@ dialog[open] {
   background-color: rgba(51, 51, 51, 0.12);
 }
 
-/*temp character ccss*/
+/*temp character css*/
 .character {
     display: block;
     position: absolute;
@@ -339,7 +339,7 @@ dialog[open] {
     left: 10%;
 }
 
-/*temp enemy ccss*/
+/*temp enemy css*/
 .enemy {
     display: block;
     position: absolute;

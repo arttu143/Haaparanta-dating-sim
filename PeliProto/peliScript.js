@@ -87,11 +87,13 @@ for(const city of cityArray){
 
         }
 
+        startFollowing();
         player.style.left = targetLeft;
         player.style.top = targetTop;
 
         player.addEventListener('transitionend', () => {
             
+            stopFollowing();
             openCityModal();
 
         });
@@ -166,3 +168,45 @@ document.querySelector("#palettechoose").addEventListener("click", () => {
     };
     
 });
+
+let following = false;
+
+function cameraLoop() {
+    if (!following) return;
+
+    player.scrollIntoView({
+
+        behavior: 'instant',
+        block: 'center',
+        inline: 'center'
+
+    });
+
+    requestAnimationFrame(cameraLoop);
+
+}
+
+function startFollowing() {
+
+    if (!following) {
+
+        following = true;
+        requestAnimationFrame(cameraLoop);
+
+    }
+}
+
+function stopFollowing() {
+
+    following = false;
+    player.scrollIntoView({
+
+        behavior: 'instant',
+        block: 'center',
+        inline: 'center'
+
+    });
+
+}
+
+startFollowing();

@@ -5,24 +5,24 @@
     <link rel="stylesheet" type="text/css" href="peliStyle.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <dialog id="menu" class="menuModal">
+    <div class="hud">
+        <dialog id="menu" class="menuModal">
         <button id="closemenu" class="closeBtn" aria-label="Close">&times;</button>
-        <div class="title">
-            <h1>Title</h1>
-        </div>
-        <div class="new game">
-            <button type="new">new game</button>
-        </div>
-        <div class="load game">
-            <button type="load">Load game</button>
-        </div>
-        <div class="options">
-            <button type="options">Options</button>
-        </div>
-    </dialog>
 
+        <h1 class="title">Title</h1>
+
+        <button type="button" class="button-2 newgame">New Game</button>
+
+        <button type="button" class="button-2 loadgame">Load Game</button>
+
+        <button type="button" class="button-2 options">Options</button>
+
+    </dialog>
     <dialog id="settings" class="settingsModal">
         <button id="closeModal" class="closeBtn" aria-label="Close">&times;</button>
         <div class="sound">
@@ -42,41 +42,47 @@
             </select>
         </div>
     </dialog>
-    
-    <div class="mapContainer">
-        <img src="img/map2.png" alt="Map" class="mapImg" />
-        <button id="invBtn">
+    <dialog id="inventory" class="invModal">
+        <button id="closeinv" class="closeBtn" aria-label="Close">&times;</button>
+        <h1>Inventory</h1>
+        <div id="invGrid" class="invGrid">
+            <div id="slot1"></div>
+            <div id="slot2"></div>
+            <div id="slot3"></div>
+            <div id="slot4"></div>
+            <div id="slot5"></div>
+            <div id="slot6"></div>
+            <div id="slot7"></div>
+            <div id="slot8"></div>
+            <div id="slot9"></div>
+            <div id="slot10"></div>
+            <div id="slot11"></div>
+            <div id="slot12"></div>
+        </div>
+    </dialog>
+        <button type="button" class="button-2 menu" id="menuBtn">
+            <span>Menu</span>
+        </button> 
+        <button type="button" class="button-2 inv" id="invBtn">
             <span>Inventory</span>
         </button>
-        <button id="menuBtn">
-            <span>Menu</span>
-        </button>
-        <button id="playerPin"></button>
-        <dialog id="cityModal" class="modal">
-            <div class="modalContent">
-            <span></span>
-            <img id="modalImg"/>
-            </div>
-        </dialog>
-        <dialog id="inventory" class="invModal">
-            <button id="closeinv" class="closeBtn" aria-label="Close">&times;</button>
-            <h1>Inventory</h1>
-            <div id="invGrid" class="invGrid">
-                <div id="slot1"></div>
-                <div id="slot2"></div>
-                <div id="slot3"></div>
-                <div id="slot4"></div>
-                <div id="slot5"></div>
-                <div id="slot6"></div>
-                <div id="slot7"></div>
-                <div id="slot8"></div>
-                <div id="slot9"></div>
-                <div id="slot10"></div>
-                <div id="slot11"></div>
-                <div id="slot12"></div>
-            </div>
-        </dialog>
+        <p><a href="mainmenu.html">temp</a></p>
     </div>
+    <div class="camera">
+        <div class="mapContainer">
+            <img src="img/map2.png" alt="Map" class="mapImg" />
+            <button id="playerPin"></button>
+            <dialog id="cityModal" class="modal">
+                <div class="modalContent">
+                    <span></span>
+                    <img id="modalImg"/>
+                    <div></div>
+                    <img src="img/placeholder.png" class="character"/>
+                    <img src="img/placeholder.png" class="enemy"/>
+                </div>
+            </dialog>
+        </div>
+    </div>  
     <script src="peliScript.js" defer></script>
 </body>
 </html>

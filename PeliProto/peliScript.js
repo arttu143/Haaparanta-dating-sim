@@ -1,212 +1,232 @@
-const player = document.querySelector("#playerPin");
+if(document.title == "Game Menu"){
+    
+    document.querySelector("#startGame").addEventListener("click", () => {
 
-const paletteStyle = document.querySelector("link[href='peliStyle.css']")
+        window.location.href = "index.html";
 
-const cityArray = [
+    });
 
-    {
+    document.querySelector(".options").addEventListener("click", () => {
 
-        name: 'Helsinki',
-        image:'img/battle4.jpg',
-        x:'35.2',
-        y:'99.25'
-
-    },
-    {
-
-        name: 'Jyväskylä',
-        image:'img/battle.jpg',
-        x:'42.7',
-        y:'77.3'
-
-    },
-    {
-
-        name: 'Turku',
-        image:'img/battle2.jpg',
-        x:'10.7',
-        y:'96.3'
-
-    },
-    {
-
-        name: 'Tampere',
-        image:'img/battle3.jpg',
-        x:'24.3',
-        y:'85.5'
-
-    }
-
-];
-
-player.setAttribute("style", `left: ${cityArray[0].x}%; top:${cityArray[0].y}%`);
-
-for(const city of cityArray){
-
-    let cityBtn = document.createElement("button");
-    cityBtn.setAttribute("class", "city");
-    cityBtn.setAttribute("class", "cityPin");
-    cityBtn.setAttribute("style", "top: 30%; left: 55%;");
-    cityBtn.setAttribute("style", `left: ${city.x}%; top:${city.y}%`);
-    cityBtn.setAttribute("data-city", city.name);
-
-    let cityTooltip = document.createElement("span");
-    cityTooltip.setAttribute("class", "tooltip")
-    cityTooltip.innerText = city.name;
-    cityBtn.appendChild(cityTooltip);
-
-    cityBtn.addEventListener('click', () => {
+        document.querySelector("#settings").showModal();
         
-        const targetLeft = `${city.x}%`;
-        const targetTop = `${city.y}%`;
+    });
 
-        function openCityModal() {
+    document.querySelector("#closeModal").addEventListener("click", () => {
 
-            let shinyChance = Math.floor(Math.random() * 8192) + 1;
+        document.querySelector("#settings").close();
+        
+    });
 
-            if (shinyChance === 1) {
+    document.querySelector("#palettechoose").addEventListener("click", () => {
 
-                document.querySelector("#cityModal img").src = 'img/shiny.png';
+        if(document.querySelector("select[name='palette']").value == "palette2"){
 
-            }
-            
-            else {
-
-                document.querySelector("#cityModal img").src = city.image;
-
-            };
-
-            document.querySelector("#cityModal").showModal();
-
-        };
-
-        if (player.style.left === targetLeft && player.style.top === targetTop) {
-
-            openCityModal();
-            return;
+            paletteStyle.setAttribute("href", "peliStyle2.css")
 
         }
 
-        startFollowing();
-        player.style.left = targetLeft;
-        player.style.top = targetTop;
+        else if(document.querySelector("select[name='palette']").value == "palette3"){
 
-        player.addEventListener('transitionend', () => {
+            paletteStyle.setAttribute("href", "peliStyle3.css")
+
+        }
+
+        else {
+
+            paletteStyle.setAttribute("href", "peliStyle.css")
+
+        };
+        
+    });
+
+}
+
+else {
+
+    const player = document.querySelector("#playerPin");
+
+    const paletteStyle = document.querySelector("link[href='peliStyle.css']")
+
+    const cityArray = [
+
+        {
+
+            name: 'Helsinki',
+            image:'img/battle4.jpg',
+            x:'35.2',
+            y:'99.25'
+
+        },
+        {
+
+            name: 'Jyväskylä',
+            image:'img/battle.jpg',
+            x:'42.7',
+            y:'77.3'
+
+        },
+        {
+
+            name: 'Turku',
+            image:'img/battle2.jpg',
+            x:'10.7',
+            y:'96.3'
+
+        },
+        {
+
+            name: 'Tampere',
+            image:'img/battle3.jpg',
+            x:'24.3',
+            y:'85.5'
+
+        }
+
+    ];
+
+    player.setAttribute("style", `left: ${cityArray[0].x}%; top:${cityArray[0].y}%`);
+
+    for(const city of cityArray){
+
+        let cityBtn = document.createElement("button");
+        cityBtn.setAttribute("class", "city");
+        cityBtn.setAttribute("class", "cityPin");
+        cityBtn.setAttribute("style", "top: 30%; left: 55%;");
+        cityBtn.setAttribute("style", `left: ${city.x}%; top:${city.y}%`);
+        cityBtn.setAttribute("data-city", city.name);
+
+        let cityTooltip = document.createElement("span");
+        cityTooltip.setAttribute("class", "tooltip")
+        cityTooltip.innerText = city.name;
+        cityBtn.appendChild(cityTooltip);
+
+        cityBtn.addEventListener('click', () => {
             
-            stopFollowing();
-            openCityModal();
+            const targetLeft = `${city.x}%`;
+            const targetTop = `${city.y}%`;
+
+            function openCityModal() {
+
+                let shinyChance = Math.floor(Math.random() * 8192) + 1;
+
+                if (shinyChance === 1) {
+
+                    document.querySelector("#cityModal img").src = 'img/shiny.png';
+
+                }
+                
+                else {
+
+                    document.querySelector("#cityModal img").src = city.image;
+
+                };
+
+                document.querySelector("#cityModal").showModal();
+
+            };
+
+            if (player.style.left === targetLeft && player.style.top === targetTop) {
+
+                openCityModal();
+                return;
+
+            }
+
+            startFollowing();
+            player.style.left = targetLeft;
+            player.style.top = targetTop;
+
+            player.addEventListener('transitionend', () => {
+                
+                stopFollowing();
+                openCityModal();
+
+            });
 
         });
 
-    });
-
-    document.querySelector(".mapContainer").appendChild(cityBtn);
-
-};
-
-document.querySelector("#cityModal").addEventListener("click", () => {
-
-    document.querySelector("#cityModal img").src = "";
-    document.querySelector("#cityModal").close();
-
-});
-
-document.querySelector("#invBtn").addEventListener("click", () => {
-
-    document.querySelector("#inventory").showModal();
-
-});
-
-document.querySelector("#closeinv").addEventListener("click", () => {
-
-    document.querySelector("#inventory").close();
-
-});
-
-document.querySelector("#closemenu").addEventListener("click", () => {
-
-    document.querySelector("#menu").close();
-
-});
-
-document.querySelector("#menuBtn").addEventListener("click", () => {
-
-    document.querySelector("#menu").showModal();
-
-});
-
-document.querySelector(".options").addEventListener("click", () => {
-
-    document.querySelector("#settings").showModal();
-    
-});
-
-document.querySelector("#closeModal").addEventListener("click", () => {
-
-    document.querySelector("#settings").close();
-    
-});
-
-document.querySelector("#palettechoose").addEventListener("click", () => {
-
-    if(document.querySelector("select[name='palette']").value == "palette2"){
-
-        paletteStyle.setAttribute("href", "peliStyle2.css")
-
-    }
-
-    else if(document.querySelector("select[name='palette']").value == "palette3"){
-
-        paletteStyle.setAttribute("href", "peliStyle3.css")
-
-    }
-
-    else {
-
-        paletteStyle.setAttribute("href", "peliStyle.css")
+        document.querySelector(".mapContainer").appendChild(cityBtn);
 
     };
-    
-});
 
-let following = false;
+    document.querySelector("#cityModal").addEventListener("click", () => {
 
-function cameraLoop() {
-    if (!following) return;
-
-    player.scrollIntoView({
-
-        behavior: 'instant',
-        block: 'center',
-        inline: 'center'
+        document.querySelector("#cityModal img").src = "";
+        document.querySelector("#cityModal").close();
 
     });
 
-    requestAnimationFrame(cameraLoop);
+    document.querySelector("#invBtn").addEventListener("click", () => {
 
-}
+        document.querySelector("#inventory").showModal();
 
-function startFollowing() {
+    });
 
-    if (!following) {
+    document.querySelector("#closeinv").addEventListener("click", () => {
 
-        following = true;
+        document.querySelector("#inventory").close();
+
+    });
+
+    document.querySelector("#closemenu").addEventListener("click", () => {
+
+        document.querySelector("#menu").close();
+
+    });
+
+    document.querySelector("#menuBtn").addEventListener("click", () => {
+
+        document.querySelector("#menu").showModal();
+
+    });
+
+    document.querySelector(".mainMenuBTN").addEventListener("click", () => {
+
+        window.location.href = "mainmenu.html";
+
+    });
+
+    let following = false;
+
+    function cameraLoop() {
+        if (!following) return;
+
+        player.scrollIntoView({
+
+            behavior: 'instant',
+            block: 'center',
+            inline: 'center'
+
+        });
+
         requestAnimationFrame(cameraLoop);
 
     }
+
+    function startFollowing() {
+
+        if (!following) {
+
+            following = true;
+            requestAnimationFrame(cameraLoop);
+
+        }
+    }
+
+    function stopFollowing() {
+
+        following = false;
+        player.scrollIntoView({
+
+            behavior: 'instant',
+            block: 'center',
+            inline: 'center'
+
+        });
+
+    }
+
+    startFollowing();
+
 }
-
-function stopFollowing() {
-
-    following = false;
-    player.scrollIntoView({
-
-        behavior: 'instant',
-        block: 'center',
-        inline: 'center'
-
-    });
-
-}
-
-startFollowing();

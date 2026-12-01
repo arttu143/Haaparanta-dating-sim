@@ -185,7 +185,7 @@ dialog[open] {
 
 }
 
-.invModal {
+/* .invModal {
 
     position: fixed;
     left: 67%;
@@ -196,17 +196,17 @@ dialog[open] {
     z-index: 20;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 
-}
+} */
 
-#invImg {
+/* #invImg {
 
     display: block;
     width: 100%;
     height: 100%;
     
-}
+} */
 
-.invModal .closeBtn {
+/* .invModal .closeBtn {
 
     top: 4%;
     right: 4%;
@@ -215,7 +215,7 @@ dialog[open] {
     aspect-ratio: 1 / 1;
     font-size: clamp(12px, 1.5vw, 20px);
 
-}
+} */
 
 .menuModal {
 
@@ -245,21 +245,21 @@ dialog[open] {
 }
 
 /*temp inv css*/
-.invGrid {
+/* .invGrid {
 
     display: grid;
     grid-template-columns: auto auto auto;
     padding: 10px
 
-}
-.invGrid div {
+} */
+/* .invGrid div {
 
   border: 1px solid black;
   width: auto;
   aspect-ratio: 1/1;
   font-size: 30px;
 
-}
+} */
 
 .title{
     display: flex;
@@ -281,6 +281,12 @@ dialog[open] {
   border: none;
   border-radius: 16px;
   position: relative;
+  animation: menuIn 160ms ease-out
+}
+
+@keyframes menuIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
 }
 
 .closeBtn {
@@ -348,4 +354,133 @@ dialog[open] {
     z-index: 1;
     top: 10%;
     right: 10%;
+}
+/* inventory meowmoewoewmewiwisfjsfjhkdfsjhdfsajhkdsfsdfhjksdjfhk*/
+.invModal {
+    --inv-paper: #faf8f3;
+    --inv-ink: #333333;
+    --inv-line: #d8d3c6;
+    --inv-slot: #efebe1;
+
+    position: fixed;
+    top: 5%;
+    right: 2vw;
+    left: auto;
+    width: clamp(260px, 30vw, 380px);
+    height: auto;
+    max-height: 90vh;
+    padding: 20px;
+    overflow-y: auto;
+    z-index: 20;
+    color: var(--inv-ink);
+    background: var(--inv-paper);
+    border: 2px solid var(--inv-ink);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.invModal[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: invIn 160ms ease-out;
+}
+
+@keyframes invIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.invModal h1 {
+    margin: 0;
+    padding-right: 40px;
+    font-family: "Raleway", sans-serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+}
+
+.invModal .closeBtn {
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    aspect-ratio: auto;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--inv-ink);
+}
+
+.invModal .closeBtn:hover {
+    background: var(--inv-ink);
+    color: #ffffff;
+}
+
+.invGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 0;
+}
+
+.invGrid > div {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1;
+    width: auto;
+    font-size: 30px;
+    background: var(--inv-slot);
+    border: 2px solid var(--inv-ink);
+    border-radius: 8px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    transition: transform 120ms, box-shadow 120ms;
+}
+
+.invGrid > div:empty {
+    border-color: var(--inv-line);
+    border-style: dashed;
+    box-shadow: none;
+    background: transparent;
+    cursor: default;
+}
+
+.invGrid > div:not(:empty):hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.invGrid > div.selected {
+    box-shadow: 0 0 0 2px var(--inv-paper), 0 0 0 4px var(--inv-ink);
+}
+
+/* stack count: set data-qty on a slot */
+.invGrid > div[data-qty]::after {
+    content: attr(data-qty);
+    position: absolute;
+    right: 6px;
+    bottom: 3px;
+    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.invGrid img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .invModal { left: 2vw; right: 2vw; width: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .invModal[open] { animation: none; }
+    .invGrid > div { transition: none; }
 }

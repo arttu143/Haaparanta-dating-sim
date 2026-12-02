@@ -237,12 +237,10 @@ else {
         block: 'center',
         inline: 'center'
 
-    });
-
     for (const slot of document.getElementById("invGrid").children){
 
-        slot.innerText = slot.getAttribute("id").toString();
+        slot.innerText = slot.getAttribute("id").toString();    
 
-    };
+    }
 
 };

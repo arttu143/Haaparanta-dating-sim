@@ -238,7 +238,7 @@ else {
         block: 'center',
         inline: 'center'
     });
-
+    //this should work
     for (const grid of document.querySelectorAll(".invGrid"))
     {
         for (const slot of grid.children){

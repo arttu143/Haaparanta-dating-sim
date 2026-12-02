@@ -396,7 +396,7 @@ dialog[open] {
     pointer-events: none;
 }
 
-
+/* temp battle inventory css based on old inv css */
 .invBattle {
     position: absolute;
     top: 0;

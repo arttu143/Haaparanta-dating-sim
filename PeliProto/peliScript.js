@@ -184,8 +184,9 @@ else {
 
         };
 
-        document.querySelector("#cityModal").addEventListener("click", () => {
+        document.querySelector("#cityModal").addEventListener("click", (e) => {
 
+            if (e.target.closest(".invBattle")) return;
             document.querySelector("#cityModal img").src = "";
             document.querySelector("#cityModal").close();
 
@@ -270,11 +271,15 @@ else {
         behavior: 'instant',
         block: 'center',
         inline: 'center'
-
-    for (const slot of document.getElementById("invGrid").children){
-
-        slot.innerText = slot.getAttribute("id").toString();    
-
+    });
+    //this should work
+    for (const grid of document.querySelectorAll(".invGrid"))
+    {
+        for (const slot of grid.children){
+            slot.innerText = slot.getAttribute("class");    
+        }
     }
-
 };
+
+document.querySelectorAll(".invGrid .slot.selected")
+    .forEach(s => s.classList.remove("selected"));

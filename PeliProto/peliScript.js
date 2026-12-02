@@ -150,8 +150,9 @@ else {
 
         };
 
-        document.querySelector("#cityModal").addEventListener("click", () => {
+        document.querySelector("#cityModal").addEventListener("click", (e) => {
 
+            if (e.target.closest(".invBattle")) return;
             document.querySelector("#cityModal img").src = "";
             document.querySelector("#cityModal").close();
 
@@ -236,11 +237,14 @@ else {
         behavior: 'instant',
         block: 'center',
         inline: 'center'
+    });
 
     for (const slot of document.getElementById("invGrid").children){
 
-        slot.innerText = slot.getAttribute("id").toString();    
+        slot.innerText = slot.getAttribute("class").toString();    
 
     }
-
 };
+
+document.querySelectorAll(".invGrid .slot.selected")
+    .forEach(s => s.classList.remove("selected"));

@@ -1,3 +1,10 @@
+:root {
+    --inv-paper: #faf8f3;
+    --inv-ink: #333333;
+    --inv-line: #d8d3c6;
+    --inv-slot: #efebe1;
+}
+
 /* Camera controls and hud stylings */
 .camera {
 
@@ -90,15 +97,12 @@ dialog[open] {
 }
 
 .modal {
-    background-image: var(--img-url);
-    background-size: cover;
-    border: none;
-    border-radius: 8px;
+    width: min(94vw, 1280px);
+    height: 82vh;
     padding: 0;
-    width: 70vw;
-    height: 70vh;
-    overflow-y: auto;
-
+    border: none;
+    overflow: hidden;
+    border-radius: 8px;
 }
 
 .modal::backdrop {
@@ -117,8 +121,8 @@ dialog[open] {
 
 #modalImg {
     position: absolute;
-    inset: 0;
-    width: 100%;
+    inset: 0 auto 0 0;
+    width: calc(100% - 360px);
     height: 100%;
     object-fit: cover;
     z-index: 0;
@@ -278,15 +282,10 @@ dialog[open] {
     height: auto;
     z-index: 1;
     top: 10%;
-    right: 10%;
+    right: calc(360px + 10%);
 }
 /* inventory meowmoewoewmewiwisfjsfjhkdfsjhdfsajhkdsfsdfhjksdjfhk*/
 .invModal {
-    --inv-paper: #faf8f3;
-    --inv-ink: #333333;
-    --inv-line: #d8d3c6;
-    --inv-slot: #efebe1;
-
     position: fixed;
     top: 5%;
     right: 2vw;
@@ -397,5 +396,28 @@ dialog[open] {
     pointer-events: none;
 }
 
-/* "battle" menu css idk emt älä kysy tää on testi */
 
+.invBattle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 360px;
+    box-sizing: border-box;
+    padding: 20px;
+    overflow-y: auto;
+    color: var(--inv-ink);
+    background: var(--inv-paper);
+    border-left: 2px solid var(--inv-ink);
+    border-radius: 0 8px 8px 0;
+    z-index: 2;
+}
+
+.invBattle h1 {
+    margin: 0;
+    padding-right: 40px;
+    font-family: "Raleway", sans-serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+}

@@ -234,3 +234,4 @@ startFollowing();
 // inventory tavara lisäys esimerkki
 const slot = document.getElementById("slot1");
 slot.textContent = "example";
+}

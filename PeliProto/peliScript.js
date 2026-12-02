@@ -1,43 +1,43 @@
+document.querySelector(".options").addEventListener("click", () => {
+
+    document.querySelector("#settings").showModal();
+    
+});
+
+document.querySelector("#closeModal").addEventListener("click", () => {
+
+    document.querySelector("#settings").close();
+    
+});
+
+document.querySelector("#palettechoose").addEventListener("click", () => {
+
+    if(document.querySelector("select[name='palette']").value == "palette2"){
+
+        paletteStyle.setAttribute("href", "peliStyle2.css")
+
+    }
+
+    else if(document.querySelector("select[name='palette']").value == "palette3"){
+
+        paletteStyle.setAttribute("href", "peliStyle3.css")
+
+    }
+
+    else {
+
+        paletteStyle.setAttribute("href", "peliStyle.css")
+
+    };
+
+});
+
 if(document.title == "Game Menu"){
     
     document.querySelector("#startGame").addEventListener("click", () => {
 
         window.location.href = "index.html";
 
-    });
-
-    document.querySelector(".options").addEventListener("click", () => {
-
-        document.querySelector("#settings").showModal();
-        
-    });
-
-    document.querySelector("#closeModal").addEventListener("click", () => {
-
-        document.querySelector("#settings").close();
-        
-    });
-
-    document.querySelector("#palettechoose").addEventListener("click", () => {
-
-        if(document.querySelector("select[name='palette']").value == "palette2"){
-
-            paletteStyle.setAttribute("href", "peliStyle2.css")
-
-        }
-
-        else if(document.querySelector("select[name='palette']").value == "palette3"){
-
-            paletteStyle.setAttribute("href", "peliStyle3.css")
-
-        }
-
-        else {
-
-            paletteStyle.setAttribute("href", "peliStyle.css")
-
-        };
-        
     });
 
 }
@@ -148,61 +148,62 @@ else {
 
         document.querySelector(".mapContainer").appendChild(cityBtn);
 
-    };
+        };
 
-    document.querySelector("#cityModal").addEventListener("click", () => {
+        document.querySelector("#cityModal").addEventListener("click", () => {
 
-        document.querySelector("#cityModal img").src = "";
-        document.querySelector("#cityModal").close();
+            document.querySelector("#cityModal img").src = "";
+            document.querySelector("#cityModal").close();
 
-    });
+        });
 
-    document.querySelector("#invBtn").addEventListener("click", () => {
+        document.querySelector("#invBtn").addEventListener("click", () => {
 
-        document.querySelector("#inventory").showModal();
+            document.querySelector("#inventory").showModal();
 
-    });
+        });
 
-    document.querySelector("#closeinv").addEventListener("click", () => {
+        document.querySelector("#closeinv").addEventListener("click", () => {
 
-        document.querySelector("#inventory").close();
+            document.querySelector("#inventory").close();
 
-    });
+        });
 
-    document.querySelector("#closemenu").addEventListener("click", () => {
+        document.querySelector("#closemenu").addEventListener("click", () => {
 
-        document.querySelector("#menu").close();
+            document.querySelector("#menu").close();
 
-    });
+        });
 
-    document.querySelector("#menuBtn").addEventListener("click", () => {
+        document.querySelector("#menuBtn").addEventListener("click", () => {
 
-        document.querySelector("#menu").showModal();
+            document.querySelector("#menu").showModal();
 
-    });
+        });
 
-    document.querySelector(".mainMenuBTN").addEventListener("click", () => {
+        document.querySelector(".mainMenuBTN").addEventListener("click", () => {
 
-        window.location.href = "mainmenu.html";
+            window.location.href = "mainmenu.html";
 
-    });
+        });
 
     let following = false;
 
     function cameraLoop() {
+
         if (!following) return;
 
         player.scrollIntoView({
 
             behavior: 'instant',
             block: 'center',
-            inline: 'center'
+            inline: 'nearest' //Horizontal disabled, change to "center" to enable // dont @ me, @ Miska-L0h1
 
         });
 
         requestAnimationFrame(cameraLoop);
 
-    }
+    };
 
     function startFollowing() {
 
@@ -212,7 +213,8 @@ else {
             requestAnimationFrame(cameraLoop);
 
         }
-    }
+
+    };
 
     function stopFollowing() {
 
@@ -221,18 +223,26 @@ else {
 
             behavior: 'instant',
             block: 'center',
-            inline: 'center'
+            inline: 'nearest'  //Horizontal disabled, change to "center" to enable // dont @ me, @ Miska-L0h1
 
         });
 
-    }
+    };
 
-    startFollowing();
+    stopFollowing();
+
+    player.scrollIntoView({
+
+        behavior: 'instant',
+        block: 'center',
+        inline: 'center'
+
+    });
 
     for (const slot of document.getElementById("invGrid").children){
 
-        slot.innerText = slot.getAttribute("id").toString();    
+        slot.innerText = slot.getAttribute("id").toString();
 
-    }
+    };
 
 };

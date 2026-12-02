@@ -1,6 +1,6 @@
 # Haaparanta-dating-sim #
 
-arttu piiroinen
-miska
-eero
-petri
+    arttu piiroinen
+    miska Lohikoski
+    eero Heinonen
+    petri Kettunen

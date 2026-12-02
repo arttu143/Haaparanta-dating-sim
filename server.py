@@ -1,7 +1,9 @@
 import json
 from pathlib import Path
 
-from flask import Flask, redirect, send_from_directory
+from pythonFiles import player, room, item, enemy
+
+from flask import Flask, redirect, send_from_directory, jsonify, request
 
 HOST = "127.0.0.1"
 PORT = 5500
@@ -43,6 +45,15 @@ def game_config():
         mimetype="application/json",
     )
 
+@app.route('/newGame', methods=['POST'])
+def setName():
+
+    data = request.get_json()
+    player.p.name = data.get("name")
+
+    player.p.saveData()
+
+    return jsonify({"status": "ok"})
 
 def main():
     print(f"Serving PeliProto at http://{HOST}:{PORT}/PeliProto/")

@@ -40,6 +40,40 @@ if(document.title == "Game Menu"){
 
     });
 
+    async function sendData() {
+
+        let name = prompt("Enter name")
+
+        try {
+
+            const response = await fetch("/newGame", {
+
+                method: "POST",
+                headers: {"Content-Type": "application/json",},
+                body: JSON.stringify({ name }),
+                
+            });
+
+            if (!response.ok) {
+
+                throw new Error(`HTTP error: ${response.status}`);
+
+            }
+
+            return true;
+
+        } 
+
+        catch (error) {
+
+            console.error("Failed to send name:", error);
+
+            return false;
+
+        }
+
+    };
+
 }
 
 else {

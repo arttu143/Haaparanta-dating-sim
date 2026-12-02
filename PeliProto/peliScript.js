@@ -34,11 +34,50 @@ document.querySelector("#palettechoose").addEventListener("click", () => {
 
 if(document.title == "Game Menu"){
     
-    document.querySelector("#startGame").addEventListener("click", () => {
+    document.querySelector("#startGame").addEventListener("click", async () => {
 
-        window.location.href = "index.html";
+        const sent = await sendData();
+        if(sent){
+
+            window.location.href = "index.html";
+
+        };
 
     });
+
+    async function sendData() {
+
+        let name = prompt("Enter name")
+
+        try {
+
+            const response = await fetch("/newGame", {
+
+                method: "POST",
+                headers: {"Content-Type": "application/json",},
+                body: JSON.stringify({ name }),
+                
+            });
+
+            if (!response.ok) {
+
+                throw new Error(`HTTP error: ${response.status}`);
+
+            }
+
+            return true;
+
+        } 
+
+        catch (error) {
+
+            console.error("Failed to send name:", error);
+
+            return false;
+
+        }
+
+    };
 
 }
 

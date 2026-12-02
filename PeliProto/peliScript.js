@@ -239,10 +239,11 @@ else {
         inline: 'center'
     });
 
-    for (const slot of document.getElementById("invGrid").children){
-
-        slot.innerText = slot.getAttribute("class").toString();    
-
+    for (const grid of document.querySelectorAll(".invGrid"))
+    {
+        for (const slot of grid.children){
+            slot.innerText = slot.getAttribute("class");    
+        }
     }
 };
 

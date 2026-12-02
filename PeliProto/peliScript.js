@@ -4,9 +4,14 @@ document.querySelector(".options").addEventListener("click", () => {
     
 });
 
-document.querySelector("#closeModal").addEventListener("click", () => {
+document.querySelectorAll(".closeBtn").forEach(btn => {
 
-    document.querySelector("#settings").close();
+    btn.addEventListener("click", () => {
+
+        document.querySelector("#settings").close();
+        document.querySelector("#nameSet").close();
+
+    });
     
 });
 
@@ -36,13 +41,27 @@ if(document.title == "Game Menu"){
     
     document.querySelector("#startGame").addEventListener("click", () => {
 
-        window.location.href = "index.html";
+        document.getElementById("nameSet").showModal();
+
+    });
+
+    document.querySelector("#submit").addEventListener("click", async () =>{
+
+        const data = await sendData();
+
+        if (data){
+
+            window.location.href = "index.html";
+
+        };
 
     });
 
     async function sendData() {
 
-        let name = prompt("Enter name")
+        let name = document.getElementById("name").value;
+
+        await name;
 
         try {
 

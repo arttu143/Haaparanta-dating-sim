@@ -34,14 +34,9 @@ document.querySelector("#palettechoose").addEventListener("click", () => {
 
 if(document.title == "Game Menu"){
     
-    document.querySelector("#startGame").addEventListener("click", async () => {
+    document.querySelector("#startGame").addEventListener("click", () => {
 
-        const sent = await sendData();
-        if(sent){
-
-            window.location.href = "index.html";
-
-        };
+        window.location.href = "index.html";
 
     });
 
@@ -276,12 +271,10 @@ else {
         block: 'center',
         inline: 'center'
 
-    });
-
     for (const slot of document.getElementById("invGrid").children){
 
-        slot.innerText = slot.getAttribute("id").toString();
+        slot.innerText = slot.getAttribute("id").toString();    
 
-    };
+    }
 
 };

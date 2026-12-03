@@ -3,4 +3,4 @@
     arttu piiroinen css, creative director
     miska Lohikoski html, css
     eero Heinonen js, html, css, python
-    petri Kettunen python
+    petri Kettunen python, flask

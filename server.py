@@ -6,6 +6,9 @@ from pathlib import Path
 # Flask creates the web application, redirect sends visitors to another URL,
 # and send_from_directory safely serves files from a chosen folder.
 from flask import Flask, redirect, send_from_directory
+from pythonFiles import player, room, item, enemy
+
+from flask import Flask, redirect, send_from_directory, jsonify, request
 
 # The server listens only on the local computer.
 HOST = "127.0.0.1"
@@ -61,6 +64,15 @@ def game_config():
         mimetype="application/json",
     )
 
+@app.route('/newGame', methods=['POST'])
+def setName():
+
+    data = request.get_json()
+    player.p.name = data.get("name")
+
+    player.p.saveData()
+
+    return jsonify({"status": "ok"})
 
 # Start the Flask server when this file is run directly.
 def main():

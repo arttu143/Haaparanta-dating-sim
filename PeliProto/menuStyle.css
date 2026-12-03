@@ -50,6 +50,6 @@ body {
 }
 
 /* Spans across both columns so it centers neatly underneath */
-.options-btn {
+.options {
   grid-column: 1 / -1;
 }

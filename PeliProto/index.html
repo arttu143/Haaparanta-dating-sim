@@ -22,51 +22,55 @@
 
         <button type="button" class="button-2 options">Options</button>
 
-    </dialog>
-    <dialog id="settings" class="settingsModal">
-        <button id="closeModal" class="closeBtn" aria-label="Close">&times;</button>
-        <div class="sound">
-            <label for="sound">sound</label>
-            <input type="checkbox" id="sound">
-        </div>
-        <div class="fullscreen">
-            <label for="fullscreen">fullscreen</label>
-            <input type="checkbox" id="fullscreen">
-        </div>
-        <div class="palette">
-            <p>palette swap</p>
-            <select name="palette" id="palettechoose">
-                <option value="palette1">Palette1</option>
-                <option value="palette2">Palette2</option>
-                <option value="palette3">Palette3</option>
-            </select>
-        </div>
-    </dialog>
-    <dialog id="inventory" class="invModal">
-        <button id="closeinv" class="closeBtn" aria-label="Close">&times;</button>
-        <h1>Inventory</h1>
-        <div id="invGrid" class="invGrid">
-            <div id="slot1"></div>
-            <div id="slot2"></div>
-            <div id="slot3"></div>
-            <div id="slot4"></div>
-            <div id="slot5"></div>
-            <div id="slot6"></div>
-            <div id="slot7"></div>
-            <div id="slot8"></div>
-            <div id="slot9"></div>
-            <div id="slot10"></div>
-            <div id="slot11"></div>
-            <div id="slot12"></div>
-        </div>
-    </dialog>
+        <button type="button" class="button-2 mainMenuBTN">Menu</button>
+
+        </dialog>
+
+        <dialog id="settings" class="settingsModal">
+            <button id="closeModal" class="closeBtn" aria-label="Close">&times;</button>
+            <div class="sound">
+                <label for="sound">sound</label>
+                <input type="checkbox" id="sound" checked>
+            </div>
+            <div class="fullscreen">
+                <label for="fullscreen">fullscreen</label>
+                <input type="checkbox" id="fullscreen">
+            </div>
+            <div class="palette">
+                <p>palette swap</p>
+                <select name="palette" id="palettechoose">
+                    <option value="palette1">Palette1</option>
+                    <option value="palette2">Palette2</option>
+                    <option value="palette3">Palette3</option>
+                </select>
+            </div>
+        </dialog>
+
+        <dialog id="inventory" class="invModal">
+            <button id="closeinv" class="closeBtn" aria-label="Close">&times;</button>
+            <h1>Inventory</h1>
+            <div id="invGrid" class="invGrid">
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+            </div>
+        </dialog>
+
         <button type="button" class="button-2 menu" id="menuBtn">
             <span>Menu</span>
         </button> 
         <button type="button" class="button-2 inv" id="invBtn">
             <span>Inventory</span>
         </button>
-        <p><a href="mainmenu.html">temp</a></p>
     </div>
     <div class="camera">
         <div class="mapContainer">
@@ -79,6 +83,23 @@
                     <div></div>
                     <img src="img/placeholder.png" class="character"/>
                     <img src="img/placeholder.png" class="enemy"/>
+                    <div class="invBattle">
+                        <h1>Inventory</h1>
+                        <div class="invGrid" id="invGrid">
+                            <div class="slot"></div>
+                            <div class="slot"></div>
+                            <div class="slot"></div>
+                            <div class="slot"></div>
+                            <div class="slot"></div>
+                            <div class="slot"></div>
+                            <div class="slot"></div>
+                            <div class="slot"></div>
+                            <div class="slot"></div>
+                            <div class="slot"></div>
+                            <div class="slot"></div>
+                            <div class="slot"></div>
+                        </div>
+                    </div>
                 </div>
             </dialog>
         </div>

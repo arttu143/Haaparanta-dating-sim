@@ -1,8 +1,5 @@
-# JSON serialization is used to return the game configuration in a browser-readable format.
 import json
-# os reads the port assigned by the hosting platform.
 import os
-# pathlib provides cross-platform paths for locating files relative to this script.
 from pathlib import Path
 
 # Flask creates the web application, redirect sends visitors to another URL,
@@ -53,9 +50,9 @@ def game_config():
         "title": "PeliProto",
         "entry": "/PeliProto/",
         "files": [
-            "peliScript.js",
-            "peliStyle.css",
-            "img/map.png",
+            "/static/peliScript.js",
+            "/static/peliStyle.css",
+            "/static/img/map.png",
         ],
     }
     # Convert the dictionary to JSON and explicitly mark it as an API response.

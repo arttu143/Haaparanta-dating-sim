@@ -1,0 +1,423 @@
+:root {
+    --inv-paper: #faf8f3;
+    --inv-ink: #333333;
+    --inv-line: #d8d3c6;
+    --inv-slot: #efebe1;
+}
+
+/* Camera controls and hud stylings */
+.camera {
+
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: auto;
+    scrollbar-width: none;
+
+}
+
+.hud {
+
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    display: flex;
+    gap: 12px;
+    z-index: 30;
+
+}
+
+.hud .button-2 {
+
+    background-color: #ffffff;
+    border: 2px solid #333333;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+
+}
+
+.mapContainer {
+
+    position: relative;
+    display: block;
+    width: 150vw; /* TÄTÄ SÄÄTÄMÄLLÄ VOI MUOKATA KARTAN ZOOM TASOA NYT TESTAUS VAIHEESSA */
+    max-width: none;
+    margin: 50vh 50vw;
+    padding: 0;
+
+}
+
+.mapImg {
+
+    position: relative;
+    width: 100%;
+    height: auto;
+
+}
+
+.cityPin {
+
+    position: absolute;
+    transform: translate(-50%, -50%); 
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    background-color: #ff0000;
+    border: 2px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.tooltip {
+    
+    display: none;
+    position: absolute;
+    bottom: 140%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #000000;
+    color: #ffffff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+
+}
+
+.cityPin:hover .tooltip {
+
+    display: block;
+
+}
+
+dialog[open] {
+
+    opacity: 1;
+
+}
+
+.modal {
+    width: min(94vw, 1280px);
+    height: 82vh;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.modal::backdrop {
+
+    background: rgba(60, 60, 60, 0.5);
+
+}
+
+.modalContent {
+
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+}
+
+#modalImg {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(100% - 360px);
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+#invBtn {
+
+    right: 24px;
+}
+
+#menuBtn {
+
+    left: 24px;
+
+}
+
+#invBtn, #menuBtn span {
+    display: block;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+#playerPin {
+
+    position: absolute;
+    transform: translate(-50%, -50%); 
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background-color: #2fff00;
+    border: 2px solid white;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: none;
+    z-index: 10;
+    transition: left 0.8s ease-in-out, top 0.8s ease-in-out;
+
+}
+
+.menuModal {
+    color: var(--inv-paper);
+    position: fixed;
+    top: 5%;
+    width: 20%;
+    height: 40%;
+    border: 2px solid;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 20;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+
+}
+
+ .settingsModal[open] {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 42px;
+    border: 2px solid;
+    border-radius: 12px;
+    position: relative;
+    border-color: #000000;
+    animation: menuIn 160ms ease-out;
+}
+
+.title{
+    display: flex;
+    justify-content: center;
+    align-items: center;     
+    min-height: 1vh;  
+    font-family: "Raleway", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 100;
+    font-style: normal;
+} 
+
+.menuModal[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 32px;
+    border: 2px solid;
+    border-radius: 12px;
+  position: relative;
+  animation: menuIn 160ms ease-out;
+}
+
+@keyframes menuIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.closeBtn:hover {
+    background: rgba(0, 0, 0, 0.85)
+}
+
+.button-2 {
+  background-color: rgba(51, 51, 51, 0.05);
+  border-radius: 8px;
+  border-width: 0;
+  color: #333333;
+  cursor: pointer;
+  display: inline-block;
+  font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 10px 12px;
+  text-align: center;
+  transition: all 200ms;
+  vertical-align: baseline;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  width: 160px;
+}
+
+.button-2:hover {
+  background-color: rgba(51, 51, 51, 0.12);
+}
+
+/*temp character css*/
+.character {
+    display: block;
+    position: absolute;
+    width: 15%;
+    height: auto;
+    z-index: 1;
+    bottom: 10%;
+    left: 10%;
+}
+
+/*temp enemy css*/
+.enemy {
+    display: block;
+    position: absolute;
+    width: 15%;
+    height: auto;
+    z-index: 1;
+    top: 10%;
+    right: calc(360px + 10%);
+}
+/* inventory meowmoewoewmewiwisfjsfjhkdfsjhdfsajhkdsfsdfhjksdjfhk*/
+.invModal {
+    position: fixed;
+    top: 5%;
+    right: 2vw;
+    left: auto;
+    width: clamp(260px, 30vw, 380px);
+    height: auto;
+    max-height: 90vh;
+    padding: 20px;
+    overflow-y: auto;
+    z-index: 20;
+    color: var(--inv-ink);
+    background: var(--inv-paper);
+    border: 2px solid var(--inv-ink);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.invModal[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: menuIn 160ms ease-out;
+}
+
+
+.invModal h1 {
+    margin: 0;
+    padding-right: 40px;
+    font-family: "Raleway", sans-serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+}
+
+.invModal .closeBtn {
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    aspect-ratio: auto;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--inv-ink);
+}
+
+.invModal .closeBtn:hover {
+    background: var(--inv-ink);
+    color: #ffffff;
+}
+
+.invGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 0;
+}
+
+.invGrid > div {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1;
+    width: auto;
+    font-size: 30px;
+    background: var(--inv-slot);
+    border: 2px solid var(--inv-ink);
+    border-radius: 8px;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    transition: transform 120ms, box-shadow 120ms;
+}
+
+.invGrid > div:empty {
+    border-color: var(--inv-line);
+    border-style: dashed;
+    box-shadow: none;
+    background: transparent;
+    cursor: default;
+}
+
+.invGrid > div:not(:empty):hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.invGrid > div.selected {
+    box-shadow: 0 0 0 2px var(--inv-paper), 0 0 0 4px var(--inv-ink);
+}
+
+/* stack count: set data-qty on a slot */
+.invGrid > div[data-qty]::after {
+    content: attr(data-qty);
+    position: absolute;
+    right: 6px;
+    bottom: 3px;
+    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.invGrid img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* temp battle inventory css based on old inv css */
+.invBattle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 360px;
+    box-sizing: border-box;
+    padding: 20px;
+    overflow-y: auto;
+    color: var(--inv-ink);
+    background: var(--inv-paper);
+    border-left: 2px solid var(--inv-ink);
+    border-radius: 0 8px 8px 0;
+    z-index: 2;
+}
+
+.invBattle h1 {
+    margin: 0;
+    padding-right: 40px;
+    font-family: "Raleway", sans-serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+}

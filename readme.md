@@ -20,3 +20,6 @@ mount path if saves must survive restarts and deployments.
 The backend currently keeps one player object in process memory, so it is suitable
 only for a single-player/demo deployment until per-user sessions and storage are
 implemented.
+
+Flask serves browser assets from the repository's `static/` directory. Put CSS,
+JavaScript, and images there; keep the game HTML pages in `PeliProto/`.

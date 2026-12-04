@@ -430,3 +430,37 @@ dialog[open] {
     pointer-events: auto;
 }
 
+/* Mobile: battle inventory goes under the modal image */
+@media (max-width: 700px) {
+
+    .modal {
+        height: 92vh;
+    }
+
+    #modalImg {
+        width: 100%;
+        height: 45%;
+        object-fit: cover;
+    }
+
+    .invBattle {
+        top: 45%;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 55%;
+        border-left: none;
+        border-top: 2px solid var(--inv-ink);
+        border-radius: 0 0 8px 8px;
+    }
+
+    /* enemy was offset by the 360px sidebar — reset it on mobile */
+    .enemy {
+        right: 10%;
+    }
+
+    .character {
+        bottom: calc(55% + 4%);
+    }
+}

@@ -344,13 +344,14 @@ dialog[open] {
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     padding: 0;
+    height: 90%;
 }
 
 .invGrid > div {
     position: relative;
     display: grid;
     place-items: center;
-    aspect-ratio: 1 / 1;
+    height: 100%;
     width: auto;
     font-size: 30px;
     background: var(--inv-slot);

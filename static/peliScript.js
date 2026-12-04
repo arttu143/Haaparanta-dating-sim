@@ -106,7 +106,7 @@ else {
         {
 
             name: 'Helsinki',
-            image:'/static/img/battle4.jpg',
+            image:'/static/img/helsinki.png',
             x:'35.2',
             y:'99.25'
 
@@ -114,7 +114,7 @@ else {
         {
 
             name: 'Jyväskylä',
-            image:'/static/img/battle.jpg',
+            image:'/static/img/jyvaskyla.png',
             x:'42.7',
             y:'77.3'
 
@@ -122,7 +122,7 @@ else {
         {
 
             name: 'Turku',
-            image:'/static/img/battle2.jpg',
+            image:'/static/img/turku.png',
             x:'10.7',
             y:'96.3'
 
@@ -130,7 +130,7 @@ else {
         {
 
             name: 'Tampere',
-            image:'/static/img/battle3.jpg',
+            image:'/static/img/tampere.png',
             x:'24.3',
             y:'85.5'
 

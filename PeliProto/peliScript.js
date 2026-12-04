@@ -106,7 +106,7 @@ else {
         {
 
             name: 'Helsinki',
-            image:'img/battle4.jpg',
+            image:'img/helsinki.png',
             x:'35.2',
             y:'99.25'
 

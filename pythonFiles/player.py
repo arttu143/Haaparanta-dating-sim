@@ -1,8 +1,25 @@
 import os
+from pathlib import Path
 #Importing methods from sibling modules
 from .room import assignNeighbors, livingRoom, Damaging, Healing, Money, rooms
 #Importing the pickle library
 import pickle
+from werkzeug.utils import secure_filename
+
+# Store saves outside PeliProto so the static-file route cannot expose them.
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+# Allow Render persistent disks to override the default instance directory.
+SAVE_DIR = Path(os.environ.get("PLAYER_SAVE_DIR", PROJECT_ROOT / "instance" / "saves"))
+
+
+def _save_path(file_name):
+    # Convert the supplied name to a safe filename before using it on disk.
+    safe_name = secure_filename(file_name)
+    # Reject names that produce no usable filename.
+    if not safe_name:
+        raise ValueError("Player name cannot be used as a save filename.")
+    # Keep every player save inside the configured save directory.
+    return SAVE_DIR / f"{safe_name}.pkl"
 
 #Initiates the Player class
 class Player:
@@ -15,31 +32,28 @@ class Player:
 
     #Save the player data using pickle
     def saveData(self):
-        try:
-            #Set the path for the save file
-            savepath = "PeliProto/saves/" + self.name + ".pkl"
-            with open(savepath, "wb") as saveFile:
-                #Sets the data to be saved values
-                data = {
-                    "Player": self.name,
-                    "Items": self.inventory,
-                    "Room": self.currentRoom,
-                    "HP": self.health,
-                    "Money": self.money,
-                    }
-                #Saves the data to file according to player name
-                pickle.dump(data, saveFile, protocol=pickle.HIGHEST_PROTOCOL)
-        #Error handling if there is another error
-        except IOError:
-            print("There was an error processing the file!")
+        # Create the private save directory before attempting to write the save.
+        savepath = _save_path(self.name)
+        savepath.parent.mkdir(parents=True, exist_ok=True)
+        # Collect the values that are persisted for this player.
+        data = {
+            "Player": self.name,
+            "Items": self.inventory,
+            "Room": self.currentRoom,
+            "HP": self.health,
+            "Money": self.money,
+        }
+        # Write the player data and let storage errors reach the caller.
+        with savepath.open("wb") as saveFile:
+            pickle.dump(data, saveFile, protocol=pickle.HIGHEST_PROTOCOL)
 
     #Load the player data using pickle
     def loadData(self, fileName):
         try:
-            #Set the path for the save file loading
-            loadpath = "PeliProto/saves/" + fileName + ".pkl"
+            # Resolve the save using the same private directory as saveData.
+            loadpath = _save_path(fileName)
             #Load the data from the save file and returns the data as "loadFile"
-            with open(loadpath, "rb") as saveFile:
+            with loadpath.open("rb") as saveFile:
                 self.loadFile = pickle.load(saveFile)
             #Inform the player the file has been loaded and set the player variables to variables from the loaded file
             print(f"File {fileName} loaded!")
@@ -58,8 +72,8 @@ class Player:
 
     #Delete the selected player data
     def deleteData(self, fileName):
-        #Set the path for the save file deletion
-        filePath = "Assignments/peliprojekti/saves/" + fileName + ".pkl"
+        # Resolve the save using the same private directory as saveData.
+        filePath = _save_path(fileName)
         try:
             #Check if the selected file exists and remove it if it does
             if os.path.exists(filePath):

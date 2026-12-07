@@ -517,3 +517,33 @@ dialog[open] {
 .settingsModal::backdrop {
     background: rgba(0, 0, 0, 0.35);
 }
+
+.settingsModal .sound,
+.settingsModal .fullscreen,
+.settingsModal .palette {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+}
+
+.settingsModal .palette p {
+    margin: 0;
+}
+
+.settingsModal input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--inv-ink);
+}
+
+.settingsModal select {
+    font: inherit;
+    padding: 6px 8px;
+    color: var(--inv-ink);
+    background: var(--inv-slot);
+    border: 2px solid var(--inv-ink);
+    border-radius: 8px;
+}

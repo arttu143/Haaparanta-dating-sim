@@ -81,6 +81,18 @@
                     <div></div>
                     <img src="/static/img/placeholder.png" class="character"/>
                     <img src="/static/img/placeholder.png" class="enemy"/>
+                    <div class="enemyHp">
+                        <div class="enemyHpLabel"><span>Enemy</span><span id="enemyHpText">30 / 30</span></div>
+                        <div class="enemyHpBar"><span id="enemyHpFill"></span></div>
+                    </div>
+                    <div class="battleUI">
+                        <p class="battleLog" id="battleLog">Törmäsit kodittomaan...</p>
+                        <div class="battleActions">
+                            <button type="button" class="battleBtn" id="battleBtn">Battle</button>
+                            <button type="button" class="battleBtn" id="runBtn">Run</button>
+                            <button type="button" class="battleBtn" id="feedBtn">Feed</button>
+                        </div>
+                    </div>
                     <div class="invBattle">
                         <h1>Inventory</h1>
                         <div class="invGrid" id="invGrid">

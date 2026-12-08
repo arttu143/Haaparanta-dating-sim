@@ -175,6 +175,7 @@ else {
 
                 };
 
+                resetBattle();
                 document.querySelector("#cityModal").showModal();
 
             };
@@ -190,7 +191,9 @@ else {
             player.style.left = targetLeft;
             player.style.top = targetTop;
 
-            player.addEventListener('transitionend', () => {
+            player.addEventListener('transitionend', function onEnd() {
+
+                player.removeEventListener('transitionend', onEnd);
                 
                 stopFollowing();
                 openCityModal();
@@ -205,9 +208,181 @@ else {
 
         document.querySelector("#cityModal").addEventListener("click", (e) => {
 
-            if (e.target.closest(".invBattle")) return;
+            if (e.target.closest(".invBattle, .battleUI")) return;
             document.querySelector("#cityModal img").src = "";
             document.querySelector("#cityModal").close();
+
+        });
+
+        // ---------- Battle actions ----------
+
+        const ENEMY_MAX_HP = 30;
+        let enemyHp = ENEMY_MAX_HP;
+        let battleBusy = false;
+        let hasFed = false; // enemies are immune until you have fed one at least once
+
+        const BASEBALL_BAT = { id: "baseball-bat", name: "Baseball bat", label: "Bat" };
+
+        // Puts an item in the first free slot of every inventory grid (stacks duplicates)
+        function addItem(item) {
+
+            document.querySelectorAll(".invGrid").forEach((grid) => {
+
+                const slots = [...grid.children];
+                const stack = slots.find((slot) => slot.dataset.item === item.id);
+                const slot = stack || slots.find((slot) => !slot.dataset.item);
+
+                if (!slot) return; // inventory full
+
+                const qty = stack ? Number(slot.dataset.qty || 1) + 1 : 1;
+
+                slot.dataset.item = item.id;
+                slot.textContent = item.label;
+                slot.title = item.name;
+
+                if (qty > 1) slot.dataset.qty = qty;
+
+            });
+
+        }
+
+        const battleLog = document.querySelector("#battleLog");
+        const hpFill = document.querySelector("#enemyHpFill");
+        const hpText = document.querySelector("#enemyHpText");
+        const battleBtns = document.querySelectorAll(".battleBtn");
+        const characterEl = document.querySelector("#cityModal .character");
+        const enemyEl = document.querySelector("#cityModal .enemy");
+
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+        function setBusy(state) {
+
+            battleBusy = state;
+            battleBtns.forEach((btn) => { btn.disabled = state; });
+
+        }
+
+        function updateHp() {
+
+            hpFill.style.width = `${(enemyHp / ENEMY_MAX_HP) * 100}%`;
+            hpText.textContent = `${enemyHp} / ${ENEMY_MAX_HP}`;
+
+        }
+
+        function resetBattle() {
+
+            enemyHp = ENEMY_MAX_HP;
+            updateHp();
+            battleLog.textContent = "A wild creature appears!";
+            setBusy(false);
+
+        }
+
+        function closeBattle() {
+
+            document.querySelector("#cityModal img").src = "";
+            document.querySelector("#cityModal").close();
+
+        }
+
+        // Battle: lunge at the enemy, enemy shakes, HP goes down
+        document.querySelector("#battleBtn").addEventListener("click", async () => {
+
+            if (battleBusy) return;
+            setBusy(true);
+
+            const damage = Math.floor(Math.random() * 6) + 5; // 5-10
+
+            await characterEl.animate([
+
+                { transform: "translateX(0)" },
+                { transform: "translateX(70px)" },
+                { transform: "translateX(0)" }
+
+            ], { duration: 350, easing: "ease-out" }).finished;
+
+            if (!hasFed) {
+
+                battleLog.textContent = "Your hit does nothing. Maybe try feeding it first?";
+                setBusy(false);
+                return;
+
+            }
+
+            enemyEl.animate([
+
+                { transform: "translateX(0)", opacity: 1 },
+                { transform: "translateX(-12px)", opacity: 0.5 },
+                { transform: "translateX(12px)", opacity: 1 },
+                { transform: "translateX(-8px)", opacity: 0.6 },
+                { transform: "translateX(0)", opacity: 1 }
+
+            ], { duration: 400 });
+
+            enemyHp = Math.max(0, enemyHp - damage);
+            updateHp();
+            battleLog.textContent = `You hit for ${damage} damage!`;
+
+            await wait(450);
+
+            if (enemyHp === 0) {
+
+                battleLog.textContent = "The creature was defeated!";
+                await wait(1200);
+                closeBattle();
+                return;
+
+            }
+
+            setBusy(false);
+
+        });
+
+        // Run: character slides away, then the dialog closes
+        document.querySelector("#runBtn").addEventListener("click", async () => {
+
+            if (battleBusy) return;
+            setBusy(true);
+
+            battleLog.textContent = "You ran away safely!";
+
+            const runAnim = characterEl.animate([
+
+                { transform: "translateX(0)", opacity: 1 },
+                { transform: "translateX(-320px)", opacity: 0 }
+
+            ], { duration: 500, easing: "ease-in", fill: "forwards" });
+
+            await runAnim.finished;
+            closeBattle();
+            runAnim.cancel();
+
+        });
+
+        // Feed: the creature drops a baseball bat and the encounter ends
+        document.querySelector("#feedBtn").addEventListener("click", async () => {
+
+            if (battleBusy) return;
+            setBusy(true);
+
+            battleLog.textContent = "You offered some food. The creature happily eats it!";
+
+            await enemyEl.animate([
+
+                { transform: "translateY(0)" },
+                { transform: "translateY(-24px)" },
+                { transform: "translateY(0)" },
+                { transform: "translateY(-12px)" },
+                { transform: "translateY(0)" }
+
+            ], { duration: 600, easing: "ease-out" }).finished;
+
+            hasFed = true;
+            addItem(BASEBALL_BAT);
+            battleLog.textContent = "It dropped a baseball bat! Added to your inventory.";
+
+            await wait(1800);
+            closeBattle();
 
         });
 

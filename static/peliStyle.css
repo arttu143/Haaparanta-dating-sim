@@ -254,7 +254,7 @@ dialog[open] {
     width: 15%;
     height: auto;
     z-index: 1;
-    bottom: 10%;
+    bottom: 20%;   /* raised to make room for the battle buttons */
     left: 10%;
 }
 
@@ -442,7 +442,7 @@ dialog[open] {
     }
 
     .character {
-        bottom: calc(55% + 4%);
+        bottom: calc(55% + 110px);
     }
 }
 
@@ -546,4 +546,165 @@ dialog[open] {
     background: var(--inv-slot);
     border: 2px solid var(--inv-ink);
     border-radius: 8px;
+}
+
+/* ---------- Battle: entrance animations ---------- */
+
+@keyframes slideInLeft {
+    from { transform: translateX(-160%); opacity: 0; }
+    to   { transform: none; opacity: 1; }
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(160%); opacity: 0; }
+    to   { transform: none; opacity: 1; }
+}
+
+@keyframes idleBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+@keyframes riseIn {
+    from { transform: translateY(16px); opacity: 0; }
+    to   { transform: none; opacity: 1; }
+}
+
+/* Plays every time the battle dialog opens, once the dialog itself has faded in */
+.modal[open] .character {
+    animation: slideInLeft 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 200ms both,
+               idleBob 2.4s ease-in-out 800ms infinite;
+}
+
+.modal[open] .enemy {
+    animation: slideInRight 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 350ms both,
+               idleBob 2.4s ease-in-out 1s infinite reverse;
+}
+
+.modal[open] .battleUI,
+.modal[open] .enemyHp {
+    animation: riseIn 400ms ease-out 900ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal[open] .character,
+    .modal[open] .enemy,
+    .modal[open] .battleUI,
+    .modal[open] .enemyHp {
+        animation: none;
+    }
+}
+
+/* ---------- Battle: HP bar, message log and action buttons ---------- */
+
+.enemyHp {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 3;
+    box-sizing: border-box;
+    width: 200px;
+    padding: 8px 12px;
+    color: var(--inv-ink);
+    background: var(--inv-paper);
+    border: 2px solid var(--inv-ink);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 12px;
+}
+
+.enemyHpLabel {
+    display: flex;
+    justify-content: space-between;
+}
+
+.enemyHpBar {
+    height: 8px;
+    margin-top: 6px;
+    overflow: hidden;
+    background: var(--inv-slot);
+    border: 2px solid var(--inv-ink);
+    border-radius: 6px;
+}
+
+#enemyHpFill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--inv-ink);
+    transition: width 300ms ease-out;
+}
+
+.battleUI {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 3;
+    box-sizing: border-box;
+    width: calc(100% - 360px);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.battleLog {
+    margin: 0;
+    min-width: 240px;
+    padding: 8px 14px;
+    color: var(--inv-ink);
+    background: var(--inv-paper);
+    border: 2px solid var(--inv-ink);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    text-align: center;
+}
+
+.battleActions {
+    display: flex;
+    gap: 12px;
+}
+
+.battleBtn {
+    width: 130px;
+    padding: 10px 12px;
+    color: var(--inv-ink);
+    background: var(--inv-paper);
+    border: 2px solid var(--inv-ink);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 200ms;
+}
+
+.battleBtn:hover:not(:disabled) {
+    color: #ffffff;
+    background: var(--inv-ink);
+}
+
+.battleBtn:disabled {
+    color: rgba(51, 51, 51, 0.4);
+    border-color: var(--inv-line);
+    border-style: dashed;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+    .battleUI {
+        bottom: 55%;
+        width: 100%;
+    }
+
+    .enemyHp {
+        top: 12px;
+        left: 12px;
+    }
 }

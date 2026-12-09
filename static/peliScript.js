@@ -15,6 +15,27 @@ document.querySelectorAll(".closeBtn").forEach(btn => {
     
 });
 
+// ---------- Sound setting ----------
+// Remembered between pages and reloads. Play every sound through playSound()
+// so the Settings checkbox always applies.
+const soundToggle = document.querySelector("#sound");
+
+soundToggle.checked = localStorage.getItem("soundEnabled") !== "false";
+
+soundToggle.addEventListener("change", () => {
+
+    localStorage.setItem("soundEnabled", soundToggle.checked);
+
+});
+
+function playSound(src) {
+
+    if (!soundToggle.checked) return;
+
+    new Audio(src).play().catch(() => {});
+
+}
+
 document.querySelector("#palettechoose").addEventListener("click", () => {
 
     if(document.querySelector("select[name='palette']").value == "palette2"){
@@ -404,12 +425,9 @@ else {
 
         });
 
-        // Plays the defeat sound from a file. Respects the "sound" setting.
         function playDefeatSound() {
 
-            if (!document.querySelector("#sound").checked) return;
-
-            new Audio("/static/sfx/defeat.wav").play();
+            playSound("/static/sfx/defeat.wav");
 
         }
 

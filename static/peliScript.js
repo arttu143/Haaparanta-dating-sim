@@ -225,6 +225,7 @@ else {
         x: '26',
         y: '30'
     }
+
 ];
 
     const camera = document.querySelector(".camera");

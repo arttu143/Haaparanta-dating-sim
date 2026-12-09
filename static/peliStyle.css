@@ -47,9 +47,8 @@
 
     position: relative;
     display: block;
-    width: 150vw; /* TÄTÄ SÄÄTÄMÄLLÄ VOI MUOKATA KARTAN ZOOM TASOA NYT TESTAUS VAIHEESSA */
+    width: 140vw; /* TÄTÄ SÄÄTÄMÄLLÄ VOI MUOKATA KARTAN ZOOM TASOA NYT TESTAUS VAIHEESSA */
     max-width: none;
-    margin: 50vh 50vw;
     padding: 0;
 
 }
@@ -77,25 +76,21 @@
 
 .tooltip {
     
-    display: none;
+    display: block;
     position: absolute;
     bottom: 140%;
     left: 50%;
     transform: translateX(-50%);
     background: #000000;
     color: #ffffff;
-    padding: 4px 8px;
+    padding: 2px 2px;
     border-radius: 4px;
     white-space: nowrap;
     pointer-events: none;
 
 }
 
-.cityPin:hover .tooltip {
 
-    display: block;
-
-}
 
 dialog[open] {
 
@@ -531,6 +526,10 @@ dialog[open] {
 
 .settingsModal .palette p {
     margin: 0;
+}
+
+body{
+    background-color: #000000;
 }
 
 .settingsModal input[type="checkbox"] {

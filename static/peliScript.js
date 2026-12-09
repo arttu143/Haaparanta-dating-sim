@@ -102,41 +102,125 @@ else {
     const paletteStyle = document.querySelector("link[href='/static/peliStyle.css']")
 
     const cityArray = [
+    {
+        name: 'Helsinki',
+        image: '/static/img/helsinki.png',
+        x: '35.2',
+        y: '99'
+    },
+    {
+        name: 'Jyväskylä',
+        image: '/static/img/jyvaskyla.png',
+        x: '42.7',
+        y: '75.3'
+    },
+    {
+        name: 'Turku',
+        image: '/static/img/turku.png',
+        x: '10.7',
+        y: '96'
+    },
+    {
+        name: 'Tampere',
+        image: '/static/img/tampere.png',
+        x: '24.3',
+        y: '84'
+    },
+    {
+        name: 'Seinäjoki',
+        image: '/static/img/seinajoki.png',
+        x: '16',
+        y: '69'
+    },
+    {
+        name: 'Kuopio',
+        image: '/static/img/kuopio.png',
+        x: '60.3',
+        y: '67.3'
+    },
+    {
+        name: 'Kokkola',
+        image: '/static/img/kokkola.png',
+        x: '19',
+        y: '56'
+    },
+    {
+        name: 'Kalajoki',
+        image: '/static/img/kalajoki.png',
+        x: '26.5',
+        y: '50.5'
+    },
+    {
+        name: 'Kajaani',
+        image: '/static/img/kajaani.png',
+        x: '61',
+        y: '50.8'
+    },
+    {
+        name: 'Suomussalmi',
+        image: '/static/img/suomussalmi.png',
+        x: '71.6',
+        y: '42.5'
+    },
+    {
+        name: 'Oulu',
+        image: '/static/img/oulu.png',
+        x: '40.4',
+        y: '41'
+    },
+    {
+        name: 'Pudasjärvi',
+        image: '/static/img/pudasjarvi.png',
+        x: '54',
+        y: '36.2'
+    },
+    {
+        name: 'Taivalkoski',
+        image: '/static/img/taivalkoski.png',
+        x: '65.6',
+        y: '33.5'
+    },
+    {
+        name: 'Kemi',
+        image: '/static/img/kemi.png',
+        x: '32.0',
+        y: '31.5'
+    },
+    {
+        name: 'Ranua',
+        image: '/static/img/ranua.png',
+        x: '50',
+        y: '28.8'
+    },
+    {
+        name: 'Tornio',
+        image: '/static/img/tornio.png',
+        x: '27.9',
+        y: '29.5'
+    },
+    {
+        name: 'Haaparanta',
+        image: '/static/img/haapratana.png',
+        x: '26',
+        y: '30'
+    }
+];
 
-        {
+    const camera = document.querySelector(".camera");
 
-            name: 'Helsinki',
-            image:'/static/img/helsinki.png',
-            x:'35.2',
-            y:'99.25'
+    function scrollMapToBottom() {
+        camera.scrollTop = camera.scrollHeight;
+        // optionally also centre horizontally:
+        // camera.scrollLeft = (camera.scrollWidth - camera.clientWidth) / 2;
+    }
 
-        },
-        {
-
-            name: 'Jyväskylä',
-            image:'/static/img/jyvaskyla.png',
-            x:'42.7',
-            y:'77.3'
-
-        },
-        {
-
-            name: 'Turku',
-            image:'/static/img/turku.png',
-            x:'10.7',
-            y:'96.3'
-
-        },
-        {
-
-            name: 'Tampere',
-            image:'/static/img/tampere.png',
-            x:'24.3',
-            y:'85.5'
-
-        }
-
-    ];
+    // The map's height depends on the image, so wait for it to load
+    const mapImg = document.querySelector(".mapImg");
+    if (mapImg.complete) {
+        scrollMapToBottom();
+    } else {
+        mapImg.addEventListener("load", scrollMapToBottom);
+    }
 
     player.setAttribute("style", `left: ${cityArray[0].x}%; top:${cityArray[0].y}%`);
 

@@ -28,6 +28,43 @@ soundToggle.addEventListener("change", () => {
 
 });
 
+// ---------- Fullscreen setting ----------
+const fullscreenToggle = document.querySelector("#fullscreen");
+
+fullscreenToggle.addEventListener("change", async () => {
+
+    try {
+
+        if (fullscreenToggle.checked) {
+
+            await document.documentElement.requestFullscreen();
+
+        }
+
+        else if (document.fullscreenElement) {
+
+            await document.exitFullscreen();
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error("Fullscreen failed:", error);
+        fullscreenToggle.checked = !!document.fullscreenElement;
+
+    }
+
+});
+
+// Keep the checkbox in sync when fullscreen is left some other way (Esc, for example)
+document.addEventListener("fullscreenchange", () => {
+
+    fullscreenToggle.checked = !!document.fullscreenElement;
+
+});
+
 function playSound(src) {
 
     if (!soundToggle.checked) return;

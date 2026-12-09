@@ -80,7 +80,10 @@
     border-radius: 50%;
     cursor: pointer;
 }
-
+.cityPin.cleared {
+    background-color: #9a9a9a;
+    cursor: default;
+}
 .tooltip {
     
     display: block;

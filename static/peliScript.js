@@ -344,7 +344,27 @@ else {
 
         document.querySelector("#cityModal").addEventListener("cancel", (e) => {
 
+        const cityModal = document.querySelector("#cityModal");
+
+        // Block the Escape key itself, since the cancel event alone isn't reliable
+        document.addEventListener("keydown", (e) => {
+
+            if (e.key === "Escape" && cityModal.open && isForcedBattle()) e.preventDefault();
+
+        }, true);
+
+        cityModal.addEventListener("cancel", (e) => {
+
             if (isForcedBattle()) e.preventDefault();
+
+        });
+
+        // Backstop: if the dialog gets closed some other way, put the fight back up
+        cityModal.addEventListener("close", () => {
+
+            if (isForcedBattle()) openBattle(currentCity);
+
+        });
 
         });
 
@@ -487,6 +507,7 @@ else {
         const hpFill = document.querySelector("#enemyHpFill");
         const hpText = document.querySelector("#enemyHpText");
         const battleBtns = document.querySelectorAll(".battleBtn");
+        const runBtn = document.querySelector("#runBtn");
         const characterEl = document.querySelector("#cityModal .character");
         const enemyEl = document.querySelector("#cityModal .enemy");
 
@@ -496,6 +517,9 @@ else {
 
             battleBusy = state;
             battleBtns.forEach((btn) => { btn.disabled = state; });
+
+            // Run is never available in the opening Helsinki encounter
+            if (isForcedBattle()) runBtn.disabled = true;
 
         }
 

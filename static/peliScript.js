@@ -210,7 +210,6 @@ else {
         document.querySelector("#cityModal").addEventListener("click", (e) => {
 
             if (e.target.closest(".invBattle, .battleUI")) return;
-            if (e.target.closest(".invBattle, .battleUI")) return;
             document.querySelector("#cityModal img").src = "";
             document.querySelector("#cityModal").close();
 
@@ -227,6 +226,99 @@ else {
 
         let currentCity = null;   // set whenever the battle dialog opens
         let batDropped = false;   // the Helsinki creature only drops the bat once
+
+        // ---------- Kills, spares and endings ----------
+
+        // One outcome per city: "killed" (defeated in Battle) or "spared" (fed).
+        // Running away records nothing, so you can come back. The first outcome is final.
+        const outcomes = {};
+
+        const ENDINGS = {
+
+            pacifist: {
+                title: "The Gentle Traveler",
+                text: "You crossed the whole country without harming a single creature. Word of the kind stranger spreads from city to city."
+            },
+            peacekeeper: {
+                title: "The Peacekeeper",
+                text: "You fought only when you had to and showed mercy far more often. The creatures learn to trust people again."
+            },
+            balance: {
+                title: "The Balance",
+                text: "For every creature you spared, another fell. Both cheers and whispers follow you wherever you go."
+            },
+            hunter: {
+                title: "The Hunter",
+                text: "Most of the creatures you met never walked away. The cities are quieter now, and not in a good way."
+            },
+            slayer: {
+                title: "The Slayer",
+                text: "Not one creature was spared. The land is silent, and your name is spoken in fear."
+            }
+
+        };
+
+        function getStats() {
+
+            const results = Object.values(outcomes);
+
+            return {
+
+                kills: results.filter((result) => result === "killed").length,
+                spared: results.filter((result) => result === "spared").length
+
+            };
+
+        }
+
+        // Records the outcome of the battle currently open (first outcome per city wins)
+        function recordOutcome(outcome) {
+
+            if (!currentCity || outcomes[currentCity.name]) return;
+            outcomes[currentCity.name] = outcome;
+
+        }
+
+        // Picks the ending from the kill / spare counts
+        function getEnding() {
+
+            const { kills, spared } = getStats();
+
+            if (kills === 0) return ENDINGS.pacifist;
+            if (spared === 0) return ENDINGS.slayer;
+            if (spared > kills) return ENDINGS.peacekeeper;
+            if (kills > spared) return ENDINGS.hunter;
+            return ENDINGS.balance;
+
+        }
+
+        function showEnding() {
+
+            const { kills, spared } = getStats();
+            const ending = getEnding();
+
+            document.querySelector("#endingTitle").textContent = ending.title;
+            document.querySelector("#endingText").textContent = ending.text;
+            document.querySelector("#endingStats").textContent = `Creatures defeated: ${kills}  |  Creatures spared: ${spared}`;
+            document.querySelector("#endingModal").showModal();
+
+        }
+
+        // The game ends once every city's creature has been killed or spared
+        function checkEnding() {
+
+            if (Object.keys(outcomes).length < cityArray.length) return;
+            showEnding();
+
+        }
+
+        document.querySelector("#endingModal").addEventListener("cancel", (e) => e.preventDefault());
+
+        document.querySelector("#endingMenuBtn").addEventListener("click", () => {
+
+            window.location.href = "mainmenu.html";
+
+        });
 
         // Plays the defeat sound from a file. Respects the "sound" setting.
         function playDefeatSound() {
@@ -342,9 +434,11 @@ else {
             if (enemyHp === 0) {
 
                 playDefeatSound();
+                recordOutcome("killed");
                 battleLog.textContent = "The creature was defeated!";
                 await wait(1200);
                 closeBattle();
+                checkEnding();
                 return;
 
             }
@@ -393,6 +487,7 @@ else {
             ], { duration: 600, easing: "ease-out" }).finished;
 
             hasFed = true;
+            recordOutcome("spared");
 
             if (currentCity && currentCity.name === "Helsinki" && !batDropped) {
 
@@ -410,6 +505,7 @@ else {
 
             await wait(1800);
             closeBattle();
+            checkEnding();
 
         });
 

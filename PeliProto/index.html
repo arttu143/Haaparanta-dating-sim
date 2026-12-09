@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" type="text/css" href="/static/peliStyle.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="/static/img/favicon.ico" rel="shortcut icon">
-    <title>Haaparanta</title>
+    <title>Document</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -87,7 +86,7 @@
                         <div class="enemyHpBar"><span id="enemyHpFill"></span></div>
                     </div>
                     <div class="battleUI">
-                        <p class="battleLog" id="battleLog">Törmäsit kodittomaan...</p>
+                        <p class="battleLog" id="battleLog">A wild creature appears!</p>
                         <div class="battleActions">
                             <button type="button" class="battleBtn" id="battleBtn">Battle</button>
                             <button type="button" class="battleBtn" id="runBtn">Run</button>
@@ -115,6 +114,13 @@
             </dialog>
         </div>
     </div>  
+    <dialog id="endingModal" class="endingModal">
+        <h1 id="endingTitle">The End</h1>
+        <p id="endingText"></p>
+        <p id="endingStats" class="endingStats"></p>
+        <button type="button" id="endingMenuBtn" class="endingBtn">Back to menu</button>
+    </dialog>
+
     <script src="/static/peliScript.js" defer></script>
 </body>
 </html>

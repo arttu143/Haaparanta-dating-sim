@@ -175,6 +175,7 @@ else {
 
                 };
 
+                currentCity = city;
                 resetBattle();
                 document.querySelector("#cityModal").showModal();
 
@@ -209,6 +210,7 @@ else {
         document.querySelector("#cityModal").addEventListener("click", (e) => {
 
             if (e.target.closest(".invBattle, .battleUI")) return;
+            if (e.target.closest(".invBattle, .battleUI")) return;
             document.querySelector("#cityModal img").src = "";
             document.querySelector("#cityModal").close();
 
@@ -222,6 +224,18 @@ else {
         let hasFed = false; // enemies are immune until you have fed one at least once
 
         const BASEBALL_BAT = { id: "baseball-bat", name: "Baseball bat", label: "Bat" };
+
+        let currentCity = null;   // set whenever the battle dialog opens
+        let batDropped = false;   // the Helsinki creature only drops the bat once
+
+        // Plays the defeat sound from a file. Respects the "sound" setting.
+        function playDefeatSound() {
+
+            if (!document.querySelector("#sound").checked) return;
+
+            new Audio("/static/sfx/defeat.wav").play();
+
+        }
 
         // Puts an item in the first free slot of every inventory grid (stacks duplicates)
         function addItem(item) {
@@ -327,6 +341,7 @@ else {
 
             if (enemyHp === 0) {
 
+                playDefeatSound();
                 battleLog.textContent = "The creature was defeated!";
                 await wait(1200);
                 closeBattle();
@@ -378,8 +393,20 @@ else {
             ], { duration: 600, easing: "ease-out" }).finished;
 
             hasFed = true;
-            addItem(BASEBALL_BAT);
-            battleLog.textContent = "It dropped a baseball bat! Added to your inventory.";
+
+            if (currentCity && currentCity.name === "Helsinki" && !batDropped) {
+
+                batDropped = true;
+                addItem(BASEBALL_BAT);
+                battleLog.textContent = "It dropped a baseball bat! Added to your inventory.";
+
+            }
+
+            else {
+
+                battleLog.textContent = "The creature is full and wanders off.";
+
+            }
 
             await wait(1800);
             closeBattle();

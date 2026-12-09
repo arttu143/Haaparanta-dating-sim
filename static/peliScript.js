@@ -303,23 +303,7 @@ else {
 
             function openCityModal() {
 
-                let shinyChance = Math.floor(Math.random() * 8192) + 1;
-
-                if (shinyChance === 1) {
-
-                    document.querySelector("#cityModal img").src = '/static/img/shiny.png';
-
-                }
-                
-                else {
-
-                    document.querySelector("#cityModal img").src = city.image;
-
-                };
-
-                currentCity = city;
-                resetBattle();
-                document.querySelector("#cityModal").showModal();
+                openBattle(city);
 
             };
 
@@ -351,9 +335,16 @@ else {
 
         document.querySelector("#cityModal").addEventListener("click", (e) => {
 
+            if (isForcedBattle()) return;
             if (e.target.closest(".invBattle, .battleUI")) return;
             document.querySelector("#cityModal img").src = "";
             document.querySelector("#cityModal").close();
+
+        });
+
+        document.querySelector("#cityModal").addEventListener("cancel", (e) => {
+
+            if (isForcedBattle()) e.preventDefault();
 
         });
 
@@ -524,17 +515,47 @@ else {
 
         }
 
-        function closeBattle() {
+        // The opening encounter in Helsinki can't be skipped: no running, no closing
+        function isForcedBattle() {
 
-            document.querySelector("#cityModal img").src = "";
-            document.querySelector("#cityModal").close();
+            return currentCity !== null
+                && currentCity.name === "Helsinki"
+                && !outcomes["Helsinki"];
+
+        }
+
+        // Opens the battle for a city. Cities that already have an outcome can't be re-entered.
+        function openBattle(city) {
+
+            if (outcomes[city.name]) return;
+
+            const shinyChance = Math.floor(Math.random() * 8192) + 1;
+
+            document.querySelector("#cityModal img").src =
+                shinyChance === 1 ? '/static/img/shiny.png' : city.image;
+
+            currentCity = city;
+            resetBattle();
+
+            if (isForcedBattle()) {
+
+                battleLog.textContent = "A hungry creature blocks the way! There's no running from it.";
+
+            }
+
+            document.querySelector("#cityModal").showModal();
 
         }
 
         // Battle: lunge at the enemy, enemy shakes, HP goes down
         document.querySelector("#battleBtn").addEventListener("click", async () => {
 
-            if (battleBusy) return;
+            if (isForcedBattle()) {
+
+                battleLog.textContent = "There's no running from this one. Try feeding it!";
+                return;
+
+            }
             setBusy(true);
 
             const damage = Math.floor(Math.random() * 6) + 5; // 5-10
@@ -574,8 +595,15 @@ else {
             if (enemyHp === 0) {
 
                 playDefeatSound();
-                recordOutcome("killed");
-                battleLog.textContent = "The creature was defeated!";
+        function recordOutcome(outcome) {
+
+            if (!currentCity || outcomes[currentCity.name]) return;
+            outcomes[currentCity.name] = outcome;
+
+            const pin = document.querySelector(`.cityPin[data-city="${currentCity.name}"]`);
+            if (pin) pin.classList.add("cleared");
+
+        }                battleLog.textContent = "The creature was defeated!";
                 await wait(1200);
                 closeBattle();
                 checkEnding();
@@ -731,6 +759,8 @@ else {
     });
     //this should work
     for (const grid of document.querySelectorAll(".invGrid"))
+            // Game start: the first encounter in Helsinki opens by default
+    setTimeout(() => openBattle(cityArray.find((c) => c.name === "Helsinki")), 500);
     {
         for (const slot of grid.children){
             slot.innerText = slot.getAttribute("class");    

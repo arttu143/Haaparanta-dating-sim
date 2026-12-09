@@ -324,55 +324,195 @@ if (document.title == "Game Menu") {
       title: "The Slayer",
       text: "You reached Haaparanta leaving no creature spared. The land is silent, and your name is spoken in fear.",
     },
-  };
+    {
+        name: 'Tornio',
+        image: '/static/img/tornio.png',
+        x: '27.9',
+        y: '29.5'
+    },
+    {
+        name: 'Haaparanta',
+        image: '/static/img/haapratana.png',
+        x: '26',
+        y: '30'
+    }
 
-  function getStats() {
-    const results = Object.values(outcomes);
-    return {
-      kills: results.filter((result) => result === "killed").length,
-      spared: results.filter((result) => result === "spared").length,
-    };
-  }
+];
 
-  function recordOutcome(outcome) {
-    if (!currentCity || outcomes[currentCity.name]) return;
-    outcomes[currentCity.name] = outcome;
-    updateMapPins();
-  }
+    const camera = document.querySelector(".camera");
 
-  function getEnding() {
-    const { kills, spared } = getStats();
-    const totalEncountered = kills + spared;
-    const killRatio = totalEncountered > 0 ? kills / totalEncountered : 0;
+    // ---------- Travel rules ----------
+    let currentCityName = cityArray[0].name; // player starts in Helsinki
+    const connections = {};
+    
+    async function loadConnections() {
+        try {
+            const response = await fetch("/api/cities");
+            Object.assign(connections, await response.json());
+        } catch (error) {
+            console.error("Could not load city connections:", error);
+        }
+    }
+    loadConnections();
+    
+    function canTravel(from, to) {
+        return (connections[from] || []).includes(to);
+    }
+    
+    // Small toast so the player sees why nothing happened
+    function showToast(message) {
+        let toast = document.createElement("div");
+        toast.className = "travelToast";
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
 
-    if (kills === 0) return ENDINGS.pacifist;
-    if (spared === 0) return ENDINGS.slayer;
-    if (killRatio < 0.4) return ENDINGS.peacekeeper;
-    if (killRatio > 0.6) return ENDINGS.hunter;
-    return ENDINGS.balance;
-  }
+    function scrollMapToBottom() {
+        camera.scrollTop = camera.scrollHeight;
+        // optionally also centre horizontally:
+        // camera.scrollLeft = (camera.scrollWidth - camera.clientWidth) / 2;
+    }
 
-  function showEnding() {
-    const { kills, spared } = getStats();
-    const ending = getEnding();
-
-    document.querySelector("#endingTitle").textContent = ending.title;
-    document.querySelector("#endingText").textContent = ending.text;
-    document.querySelector("#endingStats").textContent =
-      `Creatures defeated: ${kills}  |  Creatures spared: ${spared}`;
-    document.querySelector("#endingModal").showModal();
-  }
-
-  // The game ends as soon as Haaparanta is completed
-  function checkEnding() {
-    if (outcomes["Haaparanta"]) {
-      showEnding();
+    // The map's height depends on the image, so wait for it to load
+    const mapImg = document.querySelector(".mapImg");
+    if (mapImg.complete) {
+        scrollMapToBottom();
+    } else {
+        mapImg.addEventListener("load", scrollMapToBottom);
     }
   }
 
-  document
-    .querySelector("#endingModal")
-    .addEventListener("cancel", (e) => e.preventDefault());
+    player.setAttribute("style", `left: ${cityArray[0].x}%; top:${cityArray[0].y}%`);
+
+    for(const city of cityArray){
+
+        let cityBtn = document.createElement("button");
+        cityBtn.setAttribute("class", "city");
+        cityBtn.setAttribute("class", "cityPin");
+        cityBtn.setAttribute("style", "top: 30%; left: 55%;");
+        cityBtn.setAttribute("style", `left: ${city.x}%; top:${city.y}%`);
+        cityBtn.setAttribute("data-city", city.name);
+
+        let cityTooltip = document.createElement("span");
+        cityTooltip.setAttribute("class", "tooltip")
+        cityTooltip.innerText = city.name;
+        cityBtn.appendChild(cityTooltip);
+
+        cityBtn.addEventListener("click", () => {
+        
+            // Already standing there -> open the city straight away
+            if (city.name === currentCityName) {
+                openCityModal();
+                return;
+            }
+        
+            // Not connected -> stop the movement here
+            if (!canTravel(currentCityName, city.name)) {
+                showToast(`You can't travel to ${city.name} from ${currentCityName}.`);
+                playerPinDenied(); // optional shake, see below
+                return;
+            }
+        
+            const targetLeft = `${city.x}%`;
+            const targetTop = `${city.y}%`;
+        
+            startFollowing();
+            player.style.left = targetLeft;
+            player.style.top = targetTop;
+        
+            player.addEventListener("transitionend", function onEnd() {
+                player.removeEventListener("transitionend", onEnd);
+                stopFollowing();
+                currentCityName = city.name; // arrived — only now update location
+                openCityModal(city);
+            });
+        
+        });
+
+        function playerPinDenied() {
+            player.animate([
+                { transform: "translateX(0)" },
+                { transform: "translateX(-6px)" },
+                { transform: "translateX(6px)" },
+                { transform: "translateX(0)" }
+            ], { duration: 300 });
+        }
+
+        function openCityModal(city) {
+        
+            const shinyChance = Math.floor(Math.random() * 8192) + 1;
+        
+            if (shinyChance === 1) {
+                document.querySelector("#cityModal img").src = '/static/img/shiny.png';
+            } else {
+                document.querySelector("#cityModal img").src = city.image;
+            }
+        
+            currentCity = city;
+            resetBattle();
+            document.querySelector("#cityModal").showModal();
+        
+        }
+
+        document.querySelector(".mapContainer").appendChild(cityBtn);
+
+        };
+
+        document.querySelector("#cityModal").addEventListener("click", (e) => {
+
+            if (e.target.closest(".invBattle, .battleUI")) return;
+            document.querySelector("#cityModal img").src = "";
+            document.querySelector("#cityModal").close();
+
+        });
+
+        // ---------- Battle actions ----------
+
+        const ENEMY_MAX_HP = 30;
+        let enemyHp = ENEMY_MAX_HP;
+        let battleBusy = false;
+        let hasFed = false; // enemies are immune until you have fed one at least once
+
+        const BASEBALL_BAT = { id: "baseball-bat", name: "Baseball bat", label: "Bat" };
+
+        let currentCity = null;   // set whenever the battle dialog opens
+        let batDropped = false;   // the Helsinki creature only drops the bat once
+
+        // ---------- Kills, spares and endings ----------
+
+        // One outcome per city: "killed" (defeated in Battle) or "spared" (fed).
+        // Running away records nothing, so you can come back. The first outcome is final.
+        const outcomes = {};
+
+        const ENDINGS = {
+
+            pacifist: {
+                title: "The Gentle Traveler",
+                text: "You crossed the whole country without harming a single creature. Word of the kind stranger spreads from city to city."
+            },
+            peacekeeper: {
+                title: "The Peacekeeper",
+                text: "You fought only when you had to and showed mercy far more often. The creatures learn to trust people again."
+            },
+            balance: {
+                title: "The Balance",
+                text: "For every creature you spared, another fell. Both cheers and whispers follow you wherever you go."
+            },
+            hunter: {
+                title: "The Hunter",
+                text: "Most of the creatures you met never walked away. The cities are quieter now, and not in a good way."
+            },
+            slayer: {
+                title: "The Slayer",
+                text: "Not one creature was spared. The land is silent, and your name is spoken in fear."
+            }
+
+        };
+
+        function getStats() {
+
+            const results = Object.values(outcomes);
 
   document.querySelector("#endingMenuBtn").addEventListener("click", () => {
     window.location.href = "mainmenu.html";

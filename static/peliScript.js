@@ -384,15 +384,16 @@ else {
 
         }
 
-        // Picks the ending from the kill / spare counts
+        // Picks the ending from the kill / spare counts, scaled to the number of cities
         function getEnding() {
 
             const { kills, spared } = getStats();
+            const killRatio = kills / cityArray.length;
 
             if (kills === 0) return ENDINGS.pacifist;
             if (spared === 0) return ENDINGS.slayer;
-            if (spared > kills) return ENDINGS.peacekeeper;
-            if (kills > spared) return ENDINGS.hunter;
+            if (killRatio < 0.4) return ENDINGS.peacekeeper;
+            if (killRatio > 0.6) return ENDINGS.hunter;
             return ENDINGS.balance;
 
         }

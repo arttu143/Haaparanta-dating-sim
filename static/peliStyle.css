@@ -30,6 +30,13 @@
     justify-content: space-between;
 
 }
+.hud {
+    pointer-events: none;
+}
+
+.hud dialog {
+    pointer-events: auto;
+}
 
 .hud h1{
     color:#111111;

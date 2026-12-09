@@ -230,6 +230,33 @@ else {
 
     const camera = document.querySelector(".camera");
 
+    // ---------- Travel rules ----------
+    let currentCityName = cityArray[0].name; // player starts in Helsinki
+    const connections = {};
+    
+    async function loadConnections() {
+        try {
+            const response = await fetch("/api/cities");
+            Object.assign(connections, await response.json());
+        } catch (error) {
+            console.error("Could not load city connections:", error);
+        }
+    }
+    loadConnections();
+    
+    function canTravel(from, to) {
+        return (connections[from] || []).includes(to);
+    }
+    
+    // Small toast so the player sees why nothing happened
+    function showToast(message) {
+        let toast = document.createElement("div");
+        toast.className = "travelToast";
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
     function scrollMapToBottom() {
         camera.scrollTop = camera.scrollHeight;
         // optionally also centre horizontally:
@@ -260,54 +287,61 @@ else {
         cityTooltip.innerText = city.name;
         cityBtn.appendChild(cityTooltip);
 
-        cityBtn.addEventListener('click', () => {
-            
-            const targetLeft = `${city.x}%`;
-            const targetTop = `${city.y}%`;
-
-            function openCityModal() {
-
-                let shinyChance = Math.floor(Math.random() * 8192) + 1;
-
-                if (shinyChance === 1) {
-
-                    document.querySelector("#cityModal img").src = '/static/img/shiny.png';
-
-                }
-                
-                else {
-
-                    document.querySelector("#cityModal img").src = city.image;
-
-                };
-
-                currentCity = city;
-                resetBattle();
-                document.querySelector("#cityModal").showModal();
-
-            };
-
-            if (player.style.left === targetLeft && player.style.top === targetTop) {
-
+        cityBtn.addEventListener("click", () => {
+        
+            // Already standing there -> open the city straight away
+            if (city.name === currentCityName) {
                 openCityModal();
                 return;
-
             }
-
+        
+            // Not connected -> stop the movement here
+            if (!canTravel(currentCityName, city.name)) {
+                showToast(`You can't travel to ${city.name} from ${currentCityName}.`);
+                playerPinDenied(); // optional shake, see below
+                return;
+            }
+        
+            const targetLeft = `${city.x}%`;
+            const targetTop = `${city.y}%`;
+        
             startFollowing();
             player.style.left = targetLeft;
             player.style.top = targetTop;
-
-            player.addEventListener('transitionend', function onEnd() {
-
-                player.removeEventListener('transitionend', onEnd);
-                
+        
+            player.addEventListener("transitionend", function onEnd() {
+                player.removeEventListener("transitionend", onEnd);
                 stopFollowing();
-                openCityModal();
-
+                currentCityName = city.name; // arrived — only now update location
+                openCityModal(city);
             });
-
+        
         });
+
+        function playerPinDenied() {
+            player.animate([
+                { transform: "translateX(0)" },
+                { transform: "translateX(-6px)" },
+                { transform: "translateX(6px)" },
+                { transform: "translateX(0)" }
+            ], { duration: 300 });
+        }
+
+        function openCityModal(city) {
+        
+            const shinyChance = Math.floor(Math.random() * 8192) + 1;
+        
+            if (shinyChance === 1) {
+                document.querySelector("#cityModal img").src = '/static/img/shiny.png';
+            } else {
+                document.querySelector("#cityModal img").src = city.image;
+            }
+        
+            currentCity = city;
+            resetBattle();
+            document.querySelector("#cityModal").showModal();
+        
+        }
 
         document.querySelector(".mapContainer").appendChild(cityBtn);
 

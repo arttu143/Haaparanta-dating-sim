@@ -6,7 +6,7 @@ from pathlib import Path
 # and send_from_directory safely serves files from a chosen folder.
 from flask import Flask, jsonify, redirect, request, send_from_directory
 from werkzeug.utils import secure_filename
-from pythonFiles import player, room, item, enemy
+from pythonFiles import player, room, item, enemy, cities
 
 # Bind to all interfaces so Render can route traffic to the web process.
 HOST = "0.0.0.0"
@@ -92,6 +92,11 @@ def setName():
 
     # Confirm the request only after the save operation completes.
     return jsonify({"status": "ok"})
+
+@app.get("/api/cities")
+def city_connections():
+    # Flask converts the sets to JSON arrays automatically.
+    return jsonify({city: sorted(links) for city, links in cities.CONNECTIONS.items()})
 
 # Start the Flask server when this file is run directly.
 def main():

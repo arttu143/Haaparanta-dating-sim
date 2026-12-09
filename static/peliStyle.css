@@ -1,210 +1,197 @@
 :root {
-    --inv-paper: #faf8f3;
-    --inv-ink: #333333;
-    --inv-line: #d8d3c6;
-    --inv-slot: #efebe1;
+  --inv-paper: #faf8f3;
+  --inv-ink: #333333;
+  --inv-line: #d8d3c6;
+  --inv-slot: #efebe1;
 }
 
 /* Camera controls and hud stylings */
 .camera {
-
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    overflow: auto;
-    scrollbar-width: none;
-
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  scrollbar-width: none;
 }
 
 .hud {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  gap: 12px;
+  z-index: 30;
 
-    position: fixed;
-    bottom: 24px;
-    left: 24px;
-    right: 24px;
-    display: flex;
-    gap: 12px;
-    z-index: 30;
-    
-    justify-content: space-between;
-
+  justify-content: space-between;
 }
 .hud {
-    pointer-events: none;
+  pointer-events: none;
 }
 
 .hud dialog {
-    pointer-events: auto;
+  pointer-events: auto;
 }
 
-.hud h1{
-    color:#111111;
+.hud h1 {
+  color: #111111;
 }
 
 .hud .button-2 {
-
-    background-color: #ffffff;
-    border: 2px solid #333333;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-
+  background-color: #ffffff;
+  border: 2px solid #333333;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }
 
 .mapContainer {
-
-    position: relative;
-    display: block;
-    width: 140vw; /* TÄTÄ SÄÄTÄMÄLLÄ VOI MUOKATA KARTAN ZOOM TASOA NYT TESTAUS VAIHEESSA */
-    max-width: none;
-    padding: 0;
-
+  position: relative;
+  display: block;
+  width: 140vw; /* TÄTÄ SÄÄTÄMÄLLÄ VOI MUOKATA KARTAN ZOOM TASOA NYT TESTAUS VAIHEESSA */
+  max-width: none;
+  padding: 0;
 }
 
 .mapImg {
-
-    position: relative;
-    width: 100%;
-    height: auto;
-
+  position: relative;
+  width: 100%;
+  height: auto;
 }
 
 .cityPin {
-
-    position: absolute;
-    transform: translate(-50%, -50%); 
-    width: 14px;
-    height: 14px;
-    padding: 0;
-    background-color: #ff0000;
-    border: 2px solid white;
-    border-radius: 50%;
-    cursor: pointer;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  background-color: #ff0000;
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
 }
 .cityPin.cleared {
-    background-color: #9a9a9a;
-    cursor: default;
+  background-color: #9a9a9a;
+  cursor: default;
 }
+
+.cityPin.locked {
+  background-color: #444444;
+  border-color: #888888;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .tooltip {
-    
-    display: block;
-    position: absolute;
-    bottom: 140%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #000000;
-    color: #ffffff;
-    padding: 2px 2px;
-    border-radius: 4px;
-    white-space: nowrap;
-    pointer-events: none;
-
+  display: block;
+  position: absolute;
+  bottom: 140%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000000;
+  color: #ffffff;
+  padding: 2px 2px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
 }
-
-
 
 dialog[open] {
-
-    opacity: 1;
-
+  opacity: 1;
 }
 
 .modal {
-    width: min(94vw, 1280px);
-    height: 82vh;
-    padding: 0;
-    border: none;
-    overflow: hidden;
-    border-radius: 8px;
+  width: min(94vw, 1280px);
+  height: 82vh;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  border-radius: 8px;
 }
 
 .modal::backdrop {
-
-    background: rgba(60, 60, 60, 0.5);
-
+  background: rgba(60, 60, 60, 0.5);
 }
 
 .modalContent {
-
-    position: absolute;
-    width: 100%;
-    height: 100%;
-
+  position: absolute;
+  width: 100%;
+  height: 100%;
 }
 
 #modalImg {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: calc(100% - 360px);
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% - 360px);
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
 }
 
 #invBtn {
-
-    right: 24px;
+  right: 24px;
 }
 
 #menuBtn {
-
-    left: 24px;
-
+  left: 24px;
 }
 
-#invBtn, #menuBtn span {
-    display: block;
-    line-height: 1;
-    white-space: nowrap;
+#invBtn,
+#menuBtn span {
+  display: block;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 #playerPin {
-
-    position: absolute;
-    transform: translate(-50%, -50%); 
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    background-color: #2fff00;
-    border: 2px solid white;
-    border-radius: 50%;
-    cursor: pointer;
-    pointer-events: none;
-    z-index: 10;
-    transition: left 0.8s ease-in-out, top 0.8s ease-in-out;
-
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background-color: #2fff00;
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  pointer-events: none;
+  z-index: 10;
+  transition:
+    left 0.8s ease-in-out,
+    top 0.8s ease-in-out;
 }
 
 .menuModal {
-    color: var(--inv-paper);
-    position: fixed;
-    top: 5%;
-    width: 20%;
-    height: 40%;
-    border: 2px solid;
-    border-radius: 12px;
-    overflow: hidden;
-    z-index: 20;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-
+  color: var(--inv-paper);
+  position: fixed;
+  top: 5%;
+  width: 20%;
+  height: 40%;
+  border: 2px solid;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 20;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
-
-
-.title{
-    display: flex;
-    justify-content: center;
-    align-items: center;     
-    min-height: 1vh;  
-    font-family: "Raleway", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 100;
-    font-style: normal;
-} 
-
+.title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 1vh;
+  font-family: "Raleway", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: normal;
+}
 
 @keyframes menuIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .closeBtn {
@@ -221,7 +208,7 @@ dialog[open] {
 }
 
 .closeBtn:hover {
-    background: rgba(0, 0, 0, 0.85)
+  background: rgba(0, 0, 0, 0.85);
 }
 
 .button-2 {
@@ -231,7 +218,8 @@ dialog[open] {
   color: #333333;
   cursor: pointer;
   display: inline-block;
-  font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family:
+    "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -254,532 +242,567 @@ dialog[open] {
 
 /*temp character css*/
 .character {
-    display: block;
-    position: absolute;
-    width: 15%;
-    height: auto;
-    z-index: 1;
-    bottom: 20%;   /* raised to make room for the battle buttons */
-    left: 10%;
+  display: block;
+  position: absolute;
+  width: 15%;
+  height: auto;
+  z-index: 1;
+  bottom: 20%; /* raised to make room for the battle buttons */
+  left: 10%;
 }
 
 /*temp enemy css*/
 .enemy {
-    display: block;
-    position: absolute;
-    width: 15%;
-    height: auto;
-    z-index: 1;
-    top: 10%;
-    right: calc(360px + 10%);
+  display: block;
+  position: absolute;
+  width: 15%;
+  height: auto;
+  z-index: 1;
+  top: 10%;
+  right: calc(360px + 10%);
 }
 /* inventory meowmoewoewmewiwisfjsfjhkdfsjhdfsajhkdsfsdfhjksdjfhk*/
 .invModal {
-    position: fixed;
-    top: 5%;
-    right: 2vw;
-    left: auto;
-    width: clamp(260px, 30vw, 380px);
-    height: auto;
-    max-height: 90vh;
-    padding: 20px;
-    overflow-y: auto;
-    z-index: 20;
-    color: var(--inv-ink);
-    background: var(--inv-paper);
-    border: 2px solid var(--inv-ink);
-    border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  position: fixed;
+  top: 5%;
+  right: 2vw;
+  left: auto;
+  width: clamp(260px, 30vw, 380px);
+  height: auto;
+  max-height: 90vh;
+  padding: 20px;
+  overflow-y: auto;
+  z-index: 20;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-ink);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
 .invModal[open] {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    animation: menuIn 160ms ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: menuIn 160ms ease-out;
 }
 
-
 .invModal h1 {
-    margin: 0;
-    padding-right: 40px;
-    font-family: "Raleway", sans-serif;
-    font-size: 22px;
-    font-weight: 300;
-    letter-spacing: 0.04em;
+  margin: 0;
+  padding-right: 40px;
+  font-family: "Raleway", sans-serif;
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
 }
 
 .invModal .closeBtn {
-    top: 14px;
-    right: 14px;
-    width: 32px;
-    height: 32px;
-    aspect-ratio: auto;
-    display: grid;
-    place-items: center;
-    padding: 0;
-    font-size: 20px;
-    line-height: 1;
-    color: var(--inv-ink);
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--inv-ink);
 }
 
 .invModal .closeBtn:hover {
-    background: var(--inv-ink);
-    color: #ffffff;
+  background: var(--inv-ink);
+  color: #ffffff;
 }
 
 .invGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    padding: 0;
-    height: 90%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 0;
+  height: 90%;
 }
 
 .invGrid > div {
-    position: relative;
-    display: grid;
-    place-items: center;
-    height: 100%;
-    width: auto;
-    font-size: 30px;
-    background: var(--inv-slot);
-    border: 2px solid var(--inv-ink);
-    border-radius: 8px;
-    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.12);
-    cursor: pointer;
-    transition: transform 120ms, box-shadow 120ms;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  width: auto;
+  font-size: 30px;
+  background: var(--inv-slot);
+  border: 2px solid var(--inv-ink);
+  border-radius: 8px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition:
+    transform 120ms,
+    box-shadow 120ms;
 }
 
 .invGrid > div:empty {
-    border-color: var(--inv-line);
-    border-style: dashed;
-    box-shadow: none;
-    background: transparent;
-    cursor: default;
+  border-color: var(--inv-line);
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
+  cursor: default;
 }
 
 .invGrid > div:not(:empty):hover {
-    transform: translateY(-2px);
-    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.12),
+    0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .invGrid > div.selected {
-    box-shadow: 0 0 0 2px var(--inv-paper), 0 0 0 4px var(--inv-ink);
+  box-shadow:
+    0 0 0 2px var(--inv-paper),
+    0 0 0 4px var(--inv-ink);
 }
 
 /* stack count: set data-qty on a slot */
 .invGrid > div[data-qty]::after {
-    content: attr(data-qty);
-    position: absolute;
-    right: 6px;
-    bottom: 3px;
-    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 12px;
-    font-weight: 700;
+  content: attr(data-qty);
+  position: absolute;
+  right: 6px;
+  bottom: 3px;
+  font-family:
+    "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .invGrid img {
-    width: 70%;
-    height: 70%;
-    object-fit: contain;
-    pointer-events: none;
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 /* temp battle inventory css based on old inv css */
 .invBattle {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 360px;
-    box-sizing: border-box;
-    padding: 20px;
-    overflow-y: auto;
-    color: var(--inv-ink);
-    background: var(--inv-paper);
-    border-left: 2px solid var(--inv-ink);
-    border-radius: 0 8px 8px 0;
-    z-index: 2;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 360px;
+  box-sizing: border-box;
+  padding: 20px;
+  overflow-y: auto;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border-left: 2px solid var(--inv-ink);
+  border-radius: 0 8px 8px 0;
+  z-index: 2;
 }
 
 .invBattle h1 {
-    margin: 0;
-    padding-right: 40px;
-    font-family: "Raleway", sans-serif;
-    font-size: 22px;
-    font-weight: 300;
-    letter-spacing: 0.04em;
+  margin: 0;
+  padding-right: 40px;
+  font-family: "Raleway", sans-serif;
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
 }
 
 .hud .button-2 {
-    pointer-events: auto;
+  pointer-events: auto;
 }
 
 /* Mobile: battle inventory goes under the modal image */
 @media (max-width: 700px) {
+  .modal {
+    height: 92vh;
+  }
 
-    .modal {
-        height: 92vh;
-    }
+  #modalImg {
+    width: 100%;
+    height: 45%;
+    object-fit: cover;
+  }
 
-    #modalImg {
-        width: 100%;
-        height: 45%;
-        object-fit: cover;
-    }
+  .invBattle {
+    top: 45%;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55%;
+    border-left: none;
+    border-top: 2px solid var(--inv-ink);
+    border-radius: 0 0 8px 8px;
+  }
 
-    .invBattle {
-        top: 45%;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 55%;
-        border-left: none;
-        border-top: 2px solid var(--inv-ink);
-        border-radius: 0 0 8px 8px;
-    }
+  /* enemy was offset by the 360px sidebar — reset it on mobile */
+  .enemy {
+    right: 10%;
+  }
 
-    /* enemy was offset by the 360px sidebar — reset it on mobile */
-    .enemy {
-        right: 10%;
-    }
-
-    .character {
-        bottom: calc(55% + 110px);
-    }
+  .character {
+    bottom: calc(55% + 110px);
+  }
 }
 
 /* Shared look for all three modals */
 .menuModal,
 .settingsModal {
-    color: var(--inv-ink);
-    background: var(--inv-paper);
-    border: 2px solid var(--inv-ink);
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-    overflow-y: auto;
-    max-height: 90vh;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-ink);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+  max-height: 90vh;
 }
 
 .menuModal[open],
 .settingsModal[open] {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    position: relative;
-    animation: menuIn 160ms ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  animation: menuIn 160ms ease-out;
 }
 
 .menuModal {
-    width: clamp(260px, 30vw, 380px);
+  width: clamp(260px, 30vw, 380px);
 }
 
 .settingsModal {
-    width: clamp(280px, 34vw, 420px);
+  width: clamp(280px, 34vw, 420px);
 }
 
 /* Headings */
 .menuModal h1,
 .settingsModal h1 {
-    margin: 0;
-    padding-right: 40px;
-    font-family: "Raleway", sans-serif;
-    font-size: 22px;
-    font-weight: 300;
-    letter-spacing: 0.04em;
-    align-items: center;
-    padding: 15px;
+  margin: 0;
+  padding-right: 40px;
+  font-family: "Raleway", sans-serif;
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  align-items: center;
+  padding: 15px;
 }
 
 /* Close button */
 .menuModal .closeBtn,
 .settingsModal .closeBtn {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 32px;
-    height: 32px;
-    aspect-ratio: auto;
-    display: grid;
-    place-items: center;
-    padding: 0;
-    font-size: 20px;
-    line-height: 1;
-    color: var(--inv-ink);
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--inv-ink);
 }
 
 .menuModal .closeBtn:hover,
 .settingsModal .closeBtn:hover {
-    background: var(--inv-ink);
-    color: #ffffff;
+  background: var(--inv-ink);
+  color: #ffffff;
 }
 
 .menuModal::backdrop,
 .settingsModal::backdrop {
-    background: rgba(0, 0, 0, 0.35);
+  background: rgba(0, 0, 0, 0.35);
 }
 
 .settingsModal .sound,
 .settingsModal .fullscreen,
 .settingsModal .palette {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family:
+    "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
 }
 
 .settingsModal .palette p {
-    margin: 0;
+  margin: 0;
 }
 
-body{
-    background-color: #000000;
+body {
+  background-color: #000000;
 }
 
 .settingsModal input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--inv-ink);
+  width: 18px;
+  height: 18px;
+  accent-color: var(--inv-ink);
 }
 
 .settingsModal select {
-    font: inherit;
-    padding: 6px 8px;
-    color: var(--inv-ink);
-    background: var(--inv-slot);
-    border: 2px solid var(--inv-ink);
-    border-radius: 8px;
+  font: inherit;
+  padding: 6px 8px;
+  color: var(--inv-ink);
+  background: var(--inv-slot);
+  border: 2px solid var(--inv-ink);
+  border-radius: 8px;
 }
 
 /* ---------- Battle: entrance animations ---------- */
 
 @keyframes slideInLeft {
-    from { transform: translateX(-160%); opacity: 0; }
-    to   { transform: none; opacity: 1; }
+  from {
+    transform: translateX(-160%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 @keyframes slideInRight {
-    from { transform: translateX(160%); opacity: 0; }
-    to   { transform: none; opacity: 1; }
+  from {
+    transform: translateX(160%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 @keyframes idleBob {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-8px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 @keyframes riseIn {
-    from { transform: translateY(16px); opacity: 0; }
-    to   { transform: none; opacity: 1; }
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 /* Plays every time the battle dialog opens, once the dialog itself has faded in */
 .modal[open] .character {
-    animation: slideInLeft 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 200ms both,
-               idleBob 2.4s ease-in-out 800ms infinite;
+  animation:
+    slideInLeft 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 200ms both,
+    idleBob 2.4s ease-in-out 800ms infinite;
 }
 
 .modal[open] .enemy {
-    animation: slideInRight 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 350ms both,
-               idleBob 2.4s ease-in-out 1s infinite reverse;
+  animation:
+    slideInRight 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 350ms both,
+    idleBob 2.4s ease-in-out 1s infinite reverse;
 }
 
 .modal[open] .battleUI,
 .modal[open] .enemyHp {
-    animation: riseIn 400ms ease-out 900ms both;
+  animation: riseIn 400ms ease-out 900ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .modal[open] .character,
-    .modal[open] .enemy,
-    .modal[open] .battleUI,
-    .modal[open] .enemyHp {
-        animation: none;
-    }
+  .modal[open] .character,
+  .modal[open] .enemy,
+  .modal[open] .battleUI,
+  .modal[open] .enemyHp {
+    animation: none;
+  }
 }
 
 /* ---------- Battle: HP bar, message log and action buttons ---------- */
 
 .enemyHp {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    z-index: 3;
-    box-sizing: border-box;
-    width: 200px;
-    padding: 8px 12px;
-    color: var(--inv-ink);
-    background: var(--inv-paper);
-    border: 2px solid var(--inv-ink);
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 12px;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 200px;
+  padding: 8px 12px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-ink);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  font-family:
+    "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12px;
 }
 
 .enemyHpLabel {
-    display: flex;
-    justify-content: space-between;
+  display: flex;
+  justify-content: space-between;
 }
 
 .enemyHpBar {
-    height: 8px;
-    margin-top: 6px;
-    overflow: hidden;
-    background: var(--inv-slot);
-    border: 2px solid var(--inv-ink);
-    border-radius: 6px;
+  height: 8px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: var(--inv-slot);
+  border: 2px solid var(--inv-ink);
+  border-radius: 6px;
 }
 
 #enemyHpFill {
-    display: block;
-    width: 100%;
-    height: 100%;
-    background: var(--inv-ink);
-    transition: width 300ms ease-out;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--inv-ink);
+  transition: width 300ms ease-out;
 }
 
 .battleUI {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    z-index: 3;
-    box-sizing: border-box;
-    width: calc(100% - 360px);
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  width: calc(100% - 360px);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
 .battleLog {
-    margin: 0;
-    min-width: 240px;
-    padding: 8px 14px;
-    color: var(--inv-ink);
-    background: var(--inv-paper);
-    border: 2px solid var(--inv-ink);
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 14px;
-    text-align: center;
+  margin: 0;
+  min-width: 240px;
+  padding: 8px 14px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-ink);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  font-family:
+    "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  text-align: center;
 }
 
 .battleActions {
-    display: flex;
-    gap: 12px;
+  display: flex;
+  gap: 12px;
 }
 
 .battleBtn {
-    width: 130px;
-    padding: 10px 12px;
-    color: var(--inv-ink);
-    background: var(--inv-paper);
-    border: 2px solid var(--inv-ink);
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 200ms;
+  width: 130px;
+  padding: 10px 12px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-ink);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  font-family:
+    "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms;
 }
 
 .battleBtn:hover:not(:disabled) {
-    color: #ffffff;
-    background: var(--inv-ink);
+  color: #ffffff;
+  background: var(--inv-ink);
 }
 
 .battleBtn:disabled {
-    color: rgba(51, 51, 51, 0.4);
-    border-color: var(--inv-line);
-    border-style: dashed;
-    box-shadow: none;
-    cursor: not-allowed;
+  color: rgba(51, 51, 51, 0.4);
+  border-color: var(--inv-line);
+  border-style: dashed;
+  box-shadow: none;
+  cursor: not-allowed;
 }
 
 @media (max-width: 700px) {
-    .battleUI {
-        bottom: 55%;
-        width: 100%;
-    }
+  .battleUI {
+    bottom: 55%;
+    width: 100%;
+  }
 
-    .enemyHp {
-        top: 12px;
-        left: 12px;
-    }
+  .enemyHp {
+    top: 12px;
+    left: 12px;
+  }
 }
-
 
 /* ---------- Ending screen ---------- */
 
 .endingModal {
-    width: clamp(280px, 40vw, 460px);
-    padding: 28px 24px;
-    color: var(--inv-ink);
-    background: var(--inv-paper);
-    border: 2px solid var(--inv-ink);
-    border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-    text-align: center;
+  width: clamp(280px, 40vw, 460px);
+  padding: 28px 24px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-ink);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  text-align: center;
 }
 
 .endingModal[open] {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    animation: menuIn 160ms ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: menuIn 160ms ease-out;
 }
 
 .endingModal::backdrop {
-    background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .endingModal h1 {
-    margin: 0;
-    font-family: "Raleway", sans-serif;
-    font-size: 28px;
-    font-weight: 300;
-    letter-spacing: 0.04em;
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
 }
 
 .endingModal p {
-    margin: 0;
-    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.5;
+  margin: 0;
+  font-family:
+    "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .endingModal .endingStats {
-    font-size: 12px;
-    opacity: 0.7;
+  font-size: 12px;
+  opacity: 0.7;
 }
 
 .endingBtn {
-    width: 160px;
-    margin-top: 6px;
-    padding: 10px 12px;
-    color: var(--inv-ink);
-    background: var(--inv-paper);
-    border: 2px solid var(--inv-ink);
-    border-radius: 8px;
-    font-family: "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 200ms;
+  width: 160px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-ink);
+  border-radius: 8px;
+  font-family:
+    "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms;
 }
 
 .endingBtn:hover {
-    color: #ffffff;
-    background: var(--inv-ink);
+  color: #ffffff;
+  background: var(--inv-ink);
 }

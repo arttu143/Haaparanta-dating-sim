@@ -13,5 +13,5 @@ nameForm.addEventListener("submit", (e) => {
   const name = playerName.value.trim();
   if (!name) return;
   localStorage.setItem("playerName", name);
-  window.location.href = "/PeliProto"; // change to your game page's route
+  window.location.href = "/PeliProto";
 });

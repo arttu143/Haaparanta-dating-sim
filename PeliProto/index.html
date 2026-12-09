@@ -1,19 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" type="text/css" href="/static/peliStyle.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" type="text/css" href="/static/peliStyle.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Haaparanta</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link href="/static/img/favicon.ico" rel="shortcut icon">
-</head>
-<body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/static/img/favicon.ico" rel="shortcut icon" />
+  </head>
+  <body>
     <div class="hud">
-        <dialog id="menu" class="menuModal">
-        <button id="closemenu" class="closeBtn" aria-label="Close">&times;</button>
+      <dialog id="menu" class="menuModal">
+        <button id="closemenu" class="closeBtn" aria-label="Close">
+          &times;
+        </button>
 
         <h1 class="title">Title</h1>
 
@@ -24,104 +29,114 @@
         <button type="button" class="button-2 options">Options</button>
 
         <button type="button" class="button-2 mainMenuBTN">Menu</button>
+      </dialog>
 
-        </dialog>
+      <dialog id="settings" class="settingsModal">
+        <button id="closeModal" class="closeBtn" aria-label="Close">
+          &times;
+        </button>
+        <div class="sound">
+          <label for="sound">sound</label>
+          <input type="checkbox" id="sound" checked />
+        </div>
+        <div class="fullscreen">
+          <label for="fullscreen">fullscreen</label>
+          <input type="checkbox" id="fullscreen" />
+        </div>
+        <div class="palette">
+          <p>palette swap</p>
+          <select name="palette" id="palettechoose">
+            <option value="palette1">Palette1</option>
+            <option value="palette2">Palette2</option>
+            <option value="palette3">Palette3</option>
+          </select>
+        </div>
+      </dialog>
 
-        <dialog id="settings" class="settingsModal">
-            <button id="closeModal" class="closeBtn" aria-label="Close">&times;</button>
-            <div class="sound">
-                <label for="sound">sound</label>
-                <input type="checkbox" id="sound" checked>
-            </div>
-            <div class="fullscreen">
-                <label for="fullscreen">fullscreen</label>
-                <input type="checkbox" id="fullscreen">
-            </div>
-            <div class="palette">
-                <p>palette swap</p>
-                <select name="palette" id="palettechoose">
-                    <option value="palette1">Palette1</option>
-                    <option value="palette2">Palette2</option>
-                    <option value="palette3">Palette3</option>
-                </select>
-            </div>
-        </dialog>
+      <dialog id="inventory" class="invModal">
+        <button id="closeinv" class="closeBtn" aria-label="Close">
+          &times;
+        </button>
+        <h1>Inventory</h1>
+        <div id="invGrid" class="invGrid">
+          <div class="slot"></div>
+          <div class="slot"></div>
+          <div class="slot"></div>
+          <div class="slot"></div>
+          <div class="slot"></div>
+          <div class="slot"></div>
+          <div class="slot"></div>
+          <div class="slot"></div>
+          <div class="slot"></div>
+          <div class="slot"></div>
+          <div class="slot"></div>
+          <div class="slot"></div>
+        </div>
+      </dialog>
 
-        <dialog id="inventory" class="invModal">
-            <button id="closeinv" class="closeBtn" aria-label="Close">&times;</button>
-            <h1>Inventory</h1>
-            <div id="invGrid" class="invGrid">
-                <div class="slot"></div>
-                <div class="slot"></div>
-                <div class="slot"></div>
-                <div class="slot"></div>
-                <div class="slot"></div>
-                <div class="slot"></div>
-                <div class="slot"></div>
-                <div class="slot"></div>
-                <div class="slot"></div>
-                <div class="slot"></div>
-                <div class="slot"></div>
-                <div class="slot"></div>
-            </div>
-        </dialog>
-
-    <button id="menuBtn" class="button-2">Menu</button>
-    <button id="invBtn" class="button-2">Inventory</button>
-
+      <button id="menuBtn" class="button-2">Menu</button>
+      <button id="invBtn" class="button-2">Inventory</button>
     </div>
 
     <div class="camera">
-        <div class="mapContainer">
-            <img src="/static/img/map2.png" alt="Map" class="mapImg" />
-            <button id="playerPin"></button>
-            <dialog id="cityModal" class="modal">
-                <div class="modalContent">
-                    <span></span>
-                    <img id="modalImg"/>
-                    <div></div>
-                    <img src="/static/img/player.png" class="character"/>
-                    <img src="/static/img/enemy.png" class="enemy"/>
-                    <div class="enemyHp">
-                        <div class="enemyHpLabel"><span>Enemy</span><span id="enemyHpText">30 / 30</span></div>
-                        <div class="enemyHpBar"><span id="enemyHpFill"></span></div>
-                    </div>
-                    <div class="battleUI">
-                        <p class="battleLog" id="battleLog">A wild creature appears!</p>
-                        <div class="battleActions">
-                            <button type="button" class="battleBtn" id="battleBtn">Battle</button>
-                            <button type="button" class="battleBtn" id="runBtn">Run</button>
-                            <button type="button" class="battleBtn" id="feedBtn">Feed</button>
-                        </div>
-                    </div>
-                    <div class="invBattle">
-                        <h1>Inventory</h1>
-                        <div class="invGrid" id="invGrid">
-                            <div class="slot"></div>
-                            <div class="slot"></div>
-                            <div class="slot"></div>
-                            <div class="slot"></div>
-                            <div class="slot"></div>
-                            <div class="slot"></div>
-                            <div class="slot"></div>
-                            <div class="slot"></div>
-                            <div class="slot"></div>
-                            <div class="slot"></div>
-                            <div class="slot"></div>
-                            <div class="slot"></div>
-                        </div>
-                    </div>
-                </div>
-            </dialog>
-        </div>
-    </div>  
+      <div class="mapContainer">
+        <img src="/static/img/map2.png" alt="Map" class="mapImg" />
+        <button id="playerPin"></button>
+        <dialog id="cityModal" class="modal">
+          <div class="modalContent">
+            <span></span>
+            <img id="modalImg" />
+            <div></div>
+            <img src="/static/img/player.png" class="character" />
+            <img src="/static/img/enemy.png" class="enemy" />
+            <div class="enemyHp">
+              <div class="enemyHpLabel">
+                <span>Enemy</span><span id="enemyHpText">30 / 30</span>
+              </div>
+              <div class="enemyHpBar"><span id="enemyHpFill"></span></div>
+            </div>
+            <div class="battleUI">
+              <p class="battleLog" id="battleLog">A wild creature appears!</p>
+              <div class="battleActions">
+                <button type="button" class="battleBtn" id="battleBtn">
+                  Battle
+                </button>
+                <button type="button" class="battleBtn" id="runBtn">Run</button>
+                <button type="button" class="battleBtn" id="feedBtn">
+                  Feed
+                </button>
+              </div>
+            </div>
+            <div class="invBattle">
+              <h1>Inventory</h1>
+              <div class="invGrid" id="invGrid">
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+                <div class="slot"></div>
+              </div>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    </div>
     <dialog id="endingModal" class="endingModal">
-        <h1 id="endingTitle">The End</h1>
-        <p id="endingText"></p>
-        <p id="endingStats" class="endingStats"></p>
-        <button type="button" id="endingMenuBtn" class="endingBtn">Back to menu</button>
+      <h1 id="endingTitle">The End</h1>
+      <p id="endingText"></p>
+      <p id="endingStats" class="endingStats"></p>
+      <button type="button" id="endingMenuBtn" class="endingBtn">
+        Back to menu
+      </button>
     </dialog>
 
     <script src="/static/peliScript.js" defer></script>
-</body>
+  </body>
 </html>

@@ -60,6 +60,28 @@ soundToggle.addEventListener("change", () => {
   }
 });
 
+// ---------- Music volume setting ----------
+const volumeSlider = document.querySelector("#musicVolume");
+const volumeLabel = document.querySelector("#musicVolumeLabel");
+
+function updateVolumeLabel() {
+  volumeLabel.textContent = `${volumeSlider.value}%`;
+}
+
+volumeSlider.value = localStorage.getItem("musicVolume") ?? "50";
+bgm.volume = Number(volumeSlider.value) / 100;
+updateVolumeLabel();
+
+volumeSlider.addEventListener("input", () => {
+  const vol = Number(volumeSlider.value) / 100;
+  bgm.volume = vol;
+  localStorage.setItem("musicVolume", volumeSlider.value);
+
+  if (volumeLabel) {
+    volumeLabel.textContent = `${volumeSlider.value}%`;
+  }
+});
+
 // ---------- Fullscreen setting ----------
 const fullscreenToggle = document.querySelector("#fullscreen");
 

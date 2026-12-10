@@ -24,12 +24,18 @@ soundToggle.addEventListener("change", () => {
 // ---------- Fullscreen setting ----------
 const fullscreenToggle = document.querySelector("#fullscreen");
 
+const mapCont = document.querySelector(".mapContainer")
+
 fullscreenToggle.addEventListener("change", async () => {
   try {
     if (fullscreenToggle.checked) {
       await document.documentElement.requestFullscreen();
+      mapCont.style.width = "150vw";
+      startFollowing();
     } else if (document.fullscreenElement) {
       await document.exitFullscreen();
+      mapCont.style.width = "70vw";
+      startFollowing();
     }
   } catch (error) {
     console.error("Fullscreen failed:", error);
@@ -138,7 +144,13 @@ else {
       const response = await fetch("/api/cities");
       if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
       Object.assign(connections, await response.json());
-      updateMapPins(); // re-evaluate pin locks once the graph has arrived
+      await restoreSavedGame();
+      updateMapPins();
+
+      // Only force the starting Helsinki battle if it hasn't been cleared yet
+      if (!outcomes["Helsinki"]) {
+        openBattle(cityArray.find((c) => c.name === "Helsinki"));
+      }
     } catch (error) {
       console.error("Could not load city connections:", error);
     }
@@ -196,7 +208,55 @@ else {
     id: "baseball-bat",
     name: "Baseball bat",
     label: "Bat",
+    damage: 10,
+    uses: 15,
+    type: "dmg"
   };
+
+  const VASE = {
+    id:"vase",
+    name: "Vase",
+    label: "Vase",
+    damage: 15,
+    uses: 1,
+    type: "dmg"
+  }
+
+  const HAMMER = {
+    id:"hammer",
+    name: "Hammer",
+    label: "Hammer",
+    damage: 20,
+    uses: 5,
+    type: "dmg"
+  }
+
+  const BATON = {
+    id:"baton",
+    name: "Baton",
+    label: "Baton",
+    damage: 30,
+    uses: 99,
+    type: "dmg"
+  }
+
+  const APPLE = {
+    id:"apple",
+    name: "Apple",
+    label: "Apple",
+    damage: 15,
+    uses: 1,
+    type: "heal"
+  }
+
+  const SANDWICH = {
+    id:"sandwich",
+    name: "SandW",
+    label: "SandW",
+    damage: 15,
+    uses: 1,
+    type: "heal"
+  }
 
   let currentCity = null; // set whenever the battle dialog opens
   let batDropped = false; // the Helsinki creature only drops the bat once
@@ -246,8 +306,6 @@ else {
     cityBtn.appendChild(cityTooltip);
 
     cityBtn.addEventListener("click", () => {
-      // Cleared city: nothing to do there anymore
-      if (outcomes[city.name]) return;
 
       // Already standing here -> open the encounter straight away
       if (city.name === currentCityName) {
@@ -368,6 +426,7 @@ else {
     if (!currentCity || outcomes[currentCity.name]) return;
     outcomes[currentCity.name] = outcome;
     updateMapPins();
+    saveGameState();
   }
 
   // Picks the ending from the kill / spare ratio
@@ -411,25 +470,6 @@ else {
 
   function playDefeatSound() {
     playSound("/static/sfx/defeat.wav");
-  }
-
-  // Puts an item in the first free slot of every inventory grid (stacks duplicates)
-  function addItem(item) {
-    document.querySelectorAll(".invGrid").forEach((grid) => {
-      const slots = [...grid.children];
-      const stack = slots.find((slot) => slot.dataset.item === item.id);
-      const slot = stack || slots.find((slot) => !slot.dataset.item);
-
-      if (!slot) return; // inventory full
-
-      const qty = stack ? Number(slot.dataset.qty || 1) + 1 : 1;
-
-      slot.dataset.item = item.id;
-      slot.textContent = item.label;
-      slot.title = item.name;
-
-      if (qty > 1) slot.dataset.qty = qty;
-    });
   }
 
   // ---------- Battle ----------
@@ -513,6 +553,7 @@ else {
 
   // Battle: lunge at the enemy, enemy shakes, HP goes down
   document.querySelector("#battleBtn").addEventListener("click", async () => {
+    
     if (battleBusy) return;
 
     if (isForcedBattle()) {
@@ -523,7 +564,13 @@ else {
 
     setBusy(true);
 
-    const damage = Math.floor(Math.random() * 6) + 5; // 5-10
+    // Check if a damage weapon is currently equipped
+    const equippedItem = playerInventory.find(
+      (item) => item.id === equippedItemId && item.type === "dmg",
+    );
+    const damage = equippedItem
+      ? equippedItem.damage
+      : Math.floor(Math.random() * 6) + 5;
 
     await characterEl
       .animate(
@@ -564,6 +611,21 @@ else {
       playDefeatSound();
       recordOutcome("killed");
       battleLog.textContent = "The creature was defeated!";
+      await wait(1000)
+      if (currentCity && currentCity.name === "Turku") {
+        addItem(HAMMER);
+        battleLog.textContent =
+          "It dropped a hammer! Added to your inventory.";
+      } else {
+        battleLog.textContent = "The creature is full and wanders off.";
+      }
+      if (currentCity && currentCity.name === "Tampere") {
+        addItem(BATON);
+        battleLog.textContent =
+          "It dropped a baton! Added to your inventory.";
+      } else {
+        battleLog.textContent = "The creature is full and wanders off.";
+      }
       await wait(1200);
       closeBattle();
       checkEnding();
@@ -615,16 +677,38 @@ else {
       .finished;
 
     hasFed = true;
-    recordOutcome("spared");
 
     if (currentCity && currentCity.name === "Helsinki" && !batDropped) {
       batDropped = true;
       addItem(BASEBALL_BAT);
       battleLog.textContent =
-        "It dropped a baseball bat! Added to your inventory.";
+        "It gave you a baseball bat! Added to your inventory.";
+        await wait(1000)
     } else {
       battleLog.textContent = "The creature is full and wanders off.";
     }
+
+    if (currentCity && currentCity.name === "Turku") {
+      addItem(SANDWICH);
+      addItem(SANDWICH);
+      battleLog.textContent =
+        "It gave you 2 sandwiches! Added to your inventory.";
+        await wait(1000)
+    } else {
+      battleLog.textContent = "The creature is full and wanders off.";
+    }
+
+    if (currentCity && currentCity.name === "Tampere") {
+      addItem(APPLE);
+      addItem(APPLE);
+      battleLog.textContent =
+        "It gave you 3 apples! Added to your inventory.";
+        await wait(1000)
+    } else {
+      battleLog.textContent = "The creature is full and wanders off.";
+    }
+
+    recordOutcome("spared");
 
     await wait(1800);
     closeBattle();
@@ -689,8 +773,127 @@ else {
     inline: "center",
   });
 
-  // Game start: the first encounter in Helsinki opens by default
-  setTimeout(() => openBattle(cityArray.find((c) => c.name === "Helsinki")), 500);
+  let playerInventory = [];
+
+  let equippedItemId = null;
+
+  function updateEquippedHighlight() {
+    document.querySelectorAll(".invGrid .slot").forEach((slot) => {
+      const isEquipped =
+        equippedItemId !== null && slot.dataset.item === equippedItemId;
+      slot.classList.toggle("equipped", isEquipped);
+    });
+  }
+
+  function renderInventory() {
+      document.querySelectorAll(".invGrid").forEach((grid) => {
+      const slots = [...grid.children];
+
+      // Clear existing slots
+      slots.forEach((slot) => {
+        delete slot.dataset.item;
+        delete slot.dataset.qty;
+        delete slot.dataset.uses;
+        slot.classList.remove("equipped");
+        slot.textContent = "";
+        slot.title = "";
+        slot.onclick = null;
+      });
+
+      // Populate slots from playerInventory
+      playerInventory.forEach((item, index) => {
+        const slot = slots[index];
+        if (!slot) return;
+
+        slot.dataset.item = item.id;
+        slot.textContent = item.label;
+        slot.title = `${item.name} (${item.uses} uses)`;
+        slot.dataset.uses = item.uses;
+        if (item.qty > 1) slot.dataset.qty = item.qty;
+        slot.onclick = async () => {
+          if (item.type === "dmg") {
+            // Toggle equipped item across all inventory grids
+            equippedItemId = equippedItemId === item.id ? null : item.id;
+            updateEquippedHighlight();
+          } else {
+            // Healing item logic goes here
+          }
+        };
+      });
+    });
+  }
+
+  function addItem(item, shouldSave = true) {
+    const existing = playerInventory.find((i) => i.id === item.id);
+    if (existing) {
+      existing.qty += item.qty || 1;
+    } else {
+      playerInventory.push({
+        id: item.id,
+        name: item.name,
+        label: item.label,
+        damage: item.damage,
+        uses: item.uses,
+        type: item.type,
+        qty: item.qty || 1,
+      });
+    }
+
+    renderInventory();
+    if (shouldSave) saveGameState();
+  }
+
+    async function saveGameState() {
+      const name = localStorage.getItem("playerName");
+      if (!name) return;
+
+      await fetch("/saveGame", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          currentRoom: currentCityName,
+          outcomes,
+          batDropped,
+          items: playerInventory,
+        }),
+      });
+    }
+
+    async function restoreSavedGame() {
+      const savedName = localStorage.getItem("playerName");
+      if (!savedName) return;
+
+      const res = await fetch("/loadGame", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: savedName }),
+      });
+      if (!res.ok) return;
+
+      const { player: savedPlayer } = await res.json();
+      Object.assign(outcomes, savedPlayer.outcomes || {});
+      batDropped = Boolean(savedPlayer.batDropped);
+
+      // Restore inventory items
+      playerInventory = Array.isArray(savedPlayer.items) ? savedPlayer.items : [];
+      renderInventory();
+
+      if (batDropped || Object.values(outcomes).includes("spared")) {
+        hasFed = true;
+      }
+
+      // Move player pin to saved city
+      const savedCity = cityArray.find((c) => c.name === savedPlayer.currentRoom);
+      if (savedCity) {
+        currentCityName = savedCity.name;
+        player.style.left = `${savedCity.x}%`;
+        player.style.top = `${savedCity.y}%`;
+      }
+
+      updateMapPins();
+      startFollowing();
+    }
 }
 
 document

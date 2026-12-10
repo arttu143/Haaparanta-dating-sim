@@ -80,11 +80,10 @@ def setName():
     ):
         return jsonify({"error": "Name must contain 1 to 40 characters."}), 400
 
-    # Store a trimmed name so surrounding whitespace is not persisted.
-    player.p.name = name.strip()
 
-    # Report save errors instead of returning a success response when persistence fails.
+    # Reset player state for a new game and write the save file.
     try:
+        player.createPlayer(name.strip(), [], "Helsinki", 100, 0)
         player.p.saveData()
     except (OSError, ValueError):
         app.logger.exception("Unable to save player data.")
@@ -92,6 +91,100 @@ def setName():
 
     # Confirm the request only after the save operation completes.
     return jsonify({"status": "ok"})
+
+@app.post("/saveGame")
+def save_game():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not isinstance(data.get("name"), str):
+        return jsonify({"error": "Player name is required."}), 400
+
+    name = data["name"].strip()
+    try:
+        # Load existing file first so we don't wipe HP/money if the server restarted
+        if player._save_path(name).exists() and player.p.name != name:
+            player.p.loadData(name)
+        else:
+            player.p.name = name
+
+        if isinstance(data.get("currentRoom"), str):
+            player.p.currentRoom = data["currentRoom"]
+        if isinstance(data.get("outcomes"), dict):
+            player.p.outcomes = data["outcomes"]
+        if isinstance(data.get("batDropped"), bool):
+            player.p.batDropped = data["batDropped"]
+        if isinstance(data.get("items"), list):
+            player.p.inventory = data["items"]
+
+        player.p.saveData()
+        return jsonify({"status": "ok"})
+    except (OSError, ValueError):
+        app.logger.exception("Unable to save game state.")
+        return jsonify({"error": "Unable to save game state."}), 500
+
+@app.get("/api/saves")
+def list_saves():
+    if not player.SAVE_DIR.exists():
+        return jsonify([])
+    # Return saved player names (without .pkl), sorted newest first
+    saves = sorted(
+        player.SAVE_DIR.glob("*.pkl"),
+        key=lambda f: f.stat().st_mtime,
+        reverse=True,
+    )
+    return jsonify([f.stem for f in saves])
+
+
+@app.post("/loadGame")
+def load_game():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not isinstance(data.get("name"), str):
+        return jsonify({"error": "Player name is required."}), 400
+
+    name = data["name"].strip()
+    try:
+        save_path = player._save_path(name)
+        if not save_path.exists():
+            return jsonify({"error": "Save file not found."}), 404
+
+        player.p.loadData(name)
+
+        # Ensure currentRoom is always a string (in case an older save stored a Room object)
+        current_room = getattr(player.p.currentRoom, "name", player.p.currentRoom)
+
+        # Ensure items are always JSON-serializable dicts
+        serializable_items = [
+            item if isinstance(item, dict) else {"id": item.name, "name": item.name, "label": item.name, "qty": 1}
+            for item in player.p.inventory
+        ]
+
+        return jsonify({
+            "status": "ok",
+            "player": {
+                "name": player.p.name,
+                "health": player.p.health,
+                "money": player.p.money,
+                "currentRoom": current_room,
+                "outcomes": player.p.outcomes,
+                "batDropped": player.p.batDropped,
+                "items": serializable_items,
+            },
+        })
+    except (OSError, ValueError):
+        app.logger.exception("Unable to load save file.")
+        return jsonify({"error": "Unable to load save file."}), 500
+
+@app.post("/deleteSave")
+def delete_save():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or not isinstance(data.get("name"), str):
+        return jsonify({"error": "Player name is required."}), 400
+
+    try:
+        player.p.deleteData(data["name"].strip())
+        return jsonify({"status": "ok"})
+    except (OSError, ValueError):
+        app.logger.exception("Unable to delete save file.")
+        return jsonify({"error": "Unable to delete save file."}), 500
 
 @app.get("/api/cities")
 def city_connections():

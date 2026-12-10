@@ -13,6 +13,7 @@
   height: 100vh;
   overflow: auto;
   scrollbar-width: none;
+  display: flex;
 }
 
 .hud {
@@ -47,9 +48,10 @@
 .mapContainer {
   position: relative;
   display: block;
-  width: 140vw; /* TÄTÄ SÄÄTÄMÄLLÄ VOI MUOKATA KARTAN ZOOM TASOA NYT TESTAUS VAIHEESSA */
+  width: 70vw;
   max-width: none;
   padding: 0;
+  margin: auto;
 }
 
 .mapImg {
@@ -71,7 +73,7 @@
 }
 .cityPin.cleared {
   background-color: #9a9a9a;
-  cursor: default;
+  cursor: pointer;
 }
 
 .cityPin.locked {
@@ -819,3 +821,9 @@ body {
     z-index: 999;
 }
 
+.slot.equipped {
+  border: 2px solid #2e7d32;
+  background-color: #dcedc8;
+  box-shadow: 0 0 8px rgba(46, 125, 50, 0.55);
+  font-weight: 700;
+}

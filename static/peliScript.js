@@ -10,15 +10,54 @@ document.querySelectorAll(".closeBtn").forEach((btn) => {
   });
 });
 
-// ---------- Sound setting ----------
-// Remembered between pages and reloads. Play every sound through playSound()
-// so the Settings checkbox always applies.
+// ---------- Sound & Music setting ----------
 const soundToggle = document.querySelector("#sound");
 
 soundToggle.checked = localStorage.getItem("soundEnabled") !== "false";
 
+const MAP_TRACK = "/static/sfx/map.mp3";
+const BATTLE_TRACKS = ["/static/sfx/battle1.mp3", "/static/sfx/battle2.mp3"];
+
+const bgm = new Audio();
+bgm.loop = true;
+let currentTrack = "";
+
+function playMusic(src) {
+  if (currentTrack !== src) {
+    currentTrack = src;
+    bgm.src = src;
+  }
+  if (!soundToggle.checked) {
+    bgm.pause();
+    return;
+  }
+  bgm.play().catch(() => {
+    // Browser blocked autoplay before user interaction; retry on first click/keypress
+    const unlock = () => {
+      if (soundToggle.checked && currentTrack) {
+        bgm.play().catch(() => {});
+      }
+      document.removeEventListener("pointerdown", unlock);
+      document.removeEventListener("keydown", unlock);
+    };
+    document.addEventListener("pointerdown", unlock, { once: true });
+    document.addEventListener("keydown", unlock, { once: true });
+  });
+}
+
+function playBattleMusic() {
+  const track =
+    BATTLE_TRACKS[Math.floor(Math.random() * BATTLE_TRACKS.length)];
+  playMusic(track);
+}
+
 soundToggle.addEventListener("change", () => {
   localStorage.setItem("soundEnabled", soundToggle.checked);
+  if (soundToggle.checked && currentTrack) {
+    bgm.play().catch(() => {});
+  } else {
+    bgm.pause();
+  }
 });
 
 // ---------- Fullscreen setting ----------
@@ -43,7 +82,6 @@ fullscreenToggle.addEventListener("change", async () => {
   }
 });
 
-// Keep the checkbox in sync if the user leaves fullscreen with Esc/F11.
 document.addEventListener("fullscreenchange", () => {
   fullscreenToggle.checked = !!document.fullscreenElement;
 });
@@ -110,7 +148,7 @@ else {
   const player = document.querySelector("#playerPin");
   const camera = document.querySelector(".camera");
   const cityModal = document.querySelector("#cityModal");
-  const modalImg = document.querySelector("#modalImg"); // the creature image
+  const modalImg = document.querySelector("#modalImg");
 
   const cityArray = [
     { name: "Helsinki", image: "/static/img/helsinki.png", x: "35.2", y: "99" },
@@ -133,11 +171,29 @@ else {
   ];
 
   // ---------- Travel rules ----------
-  // The city graph lives ONLY on the server (cities.py -> /api/cities),
-  // so there is one source of truth for both movement and unlocks.
-  let currentCityName = cityArray[0].name; // player starts in Helsinki
-  const connections = {};
-  let travelToken = 0; // guards against stale transitionend listeners
+  const DEFAULT_CONNECTIONS = {
+    Helsinki: ["Turku", "Tampere"],
+    Turku: ["Helsinki", "Tampere"],
+    Tampere: ["Helsinki", "Turku", "Jyväskylä", "Seinäjoki"],
+    Jyväskylä: ["Tampere", "Kuopio"],
+    Seinäjoki: ["Tampere", "Kokkola"],
+    Kuopio: ["Jyväskylä", "Kajaani"],
+    Kokkola: ["Seinäjoki", "Kalajoki"],
+    Kalajoki: ["Kokkola", "Oulu"],
+    Kajaani: ["Kuopio", "Suomussalmi", "Oulu"],
+    Suomussalmi: ["Kajaani", "Taivalkoski"],
+    Oulu: ["Kalajoki", "Kajaani", "Pudasjärvi", "Kemi"],
+    Pudasjärvi: ["Oulu", "Taivalkoski", "Ranua"],
+    Taivalkoski: ["Suomussalmi", "Pudasjärvi"],
+    Kemi: ["Oulu", "Tornio"],
+    Ranua: ["Pudasjärvi", "Kemi"],
+    Tornio: ["Kemi", "Haaparanta"],
+    Haaparanta: ["Tornio"],
+  };
+
+  let currentCityName = cityArray[0].name;
+  const connections = { ...DEFAULT_CONNECTIONS };
+  let travelToken = 0;
 
   async function loadConnections() {
     try {
@@ -152,7 +208,9 @@ else {
         openBattle(cityArray.find((c) => c.name === "Helsinki"));
       }
     } catch (error) {
-      console.error("Could not load city connections:", error);
+      console.warn("Using fallback city connections:", error);
+    } finally {
+      updateMapPins();
     }
   }
 
@@ -160,7 +218,6 @@ else {
     return (connections[from] || []).includes(to);
   }
 
-  // Small toast so the player sees why nothing happened
   function showToast(message) {
     const toast = document.createElement("div");
     toast.className = "travelToast";
@@ -169,14 +226,13 @@ else {
     setTimeout(() => toast.remove(), 2000);
   }
 
-  // Shake the player pin when a move is refused
   function playerPinDenied() {
     player.animate(
       [
-        { transform: "translateX(0)" },
-        { transform: "translateX(-6px)" },
-        { transform: "translateX(6px)" },
-        { transform: "translateX(0)" },
+        { transform: "translate(-50%, -50%) translateX(0)" },
+        { transform: "translate(-50%, -50%) translateX(-6px)" },
+        { transform: "translate(-50%, -50%) translateX(6px)" },
+        { transform: "translate(-50%, -50%) translateX(0)" },
       ],
       { duration: 300 },
     );
@@ -186,7 +242,6 @@ else {
     camera.scrollTop = camera.scrollHeight;
   }
 
-  // The map's height depends on the image, so wait for it to load
   const mapImg = document.querySelector(".mapImg");
   if (mapImg.complete) {
     scrollMapToBottom();
@@ -262,15 +317,12 @@ else {
   let batDropped = false; // the Helsinki creature only drops the bat once
   const outcomes = {}; // one outcome per city: "killed" or "spared"
 
-  // A city is unlocked if it's Helsinki, already resolved, or adjacent to
-  // any resolved city (uses the server-fetched graph).
   function isCityUnlocked(cityName) {
     if (cityName === "Helsinki" || outcomes[cityName]) return true;
     const neighbors = connections[cityName] || [];
     return neighbors.some((neighbor) => Boolean(outcomes[neighbor]));
   }
 
-  // Updates pin appearance and tooltips to reflect unlocked/locked/cleared paths
   function updateMapPins() {
     document.querySelectorAll(".cityPin").forEach((pin) => {
       const name = pin.dataset.city;
@@ -307,13 +359,11 @@ else {
 
     cityBtn.addEventListener("click", () => {
 
-      // Already standing here -> open the encounter straight away
       if (city.name === currentCityName) {
         openBattle(city);
         return;
       }
 
-      // Progression lock: not reachable until a neighbour is resolved
       if (!isCityUnlocked(city.name)) {
         cityBtn.animate(
           [
@@ -327,7 +377,6 @@ else {
         return;
       }
 
-      // Movement rule: must be connected to the city we are standing in
       if (!canTravel(currentCityName, city.name)) {
         showToast(`You can't travel to ${city.name} from ${currentCityName}.`);
         playerPinDenied();
@@ -338,20 +387,25 @@ else {
       player.style.left = `${city.x}%`;
       player.style.top = `${city.y}%`;
 
-      // transitionend bubbles and old listeners linger if a new move
-      // interrupts this one — token + target checks make stale ones harmless.
       const token = ++travelToken;
+      const arriveAtCity = () => {
+        if (token !== travelToken) return;
+        travelToken++;
+        stopFollowing();
+        currentCityName = city.name;
+        openBattle(city);
+      };
+
       player.addEventListener(
         "transitionend",
         (event) => {
           if (event.target !== player) return;
-          if (token !== travelToken) return; // interrupted by a newer move
-          stopFollowing();
-          currentCityName = city.name; // arrived — only now update location
-          openBattle(city);
+          arriveAtCity();
         },
         { once: true },
       );
+
+      setTimeout(arriveAtCity, 850);
     });
 
     document.querySelector(".mapContainer").appendChild(cityBtn);
@@ -361,8 +415,6 @@ else {
   updateMapPins();
 
   // ---------- Modal closing safeguards ----------
-  // The Helsinki creature blocks the way: the dialog can't be clicked away,
-  // Esc'd, or cancelled until it has been fed or defeated.
 
   cityModal.addEventListener("click", (e) => {
     if (isForcedBattle() || battleBusy) return;
@@ -385,7 +437,11 @@ else {
   });
 
   cityModal.addEventListener("close", () => {
-    if (isForcedBattle()) openBattle(currentCity);
+    if (isForcedBattle()) {
+      openBattle(currentCity);
+    } else {
+      playMusic(MAP_TRACK);
+    }
   });
 
   // ---------- Kills, spares and endings ----------
@@ -421,7 +477,6 @@ else {
     };
   }
 
-  // Records the outcome of the battle currently open (first outcome per city wins)
   function recordOutcome(outcome) {
     if (!currentCity || outcomes[currentCity.name]) return;
     outcomes[currentCity.name] = outcome;
@@ -429,7 +484,6 @@ else {
     saveGameState();
   }
 
-  // Picks the ending from the kill / spare ratio
   function getEnding() {
     const { kills, spared } = getStats();
     const totalEncountered = kills + spared;
@@ -453,7 +507,6 @@ else {
     document.querySelector("#endingModal").showModal();
   }
 
-  // The game ends as soon as Haaparanta is completed
   function checkEnding() {
     if (outcomes["Haaparanta"]) {
       showEnding();
@@ -507,8 +560,6 @@ else {
   }
 
   function resetBattle() {
-    // Cancel any lingering animations (such as the Run slide-out)
-    // so the character is always visible when a new battle starts.
     characterEl.getAnimations().forEach((anim) => anim.cancel());
     enemyEl.getAnimations().forEach((anim) => anim.cancel());
     characterEl.style.opacity = "";
@@ -526,10 +577,10 @@ else {
     characterEl.style.opacity = "";
     characterEl.style.transform = "";
 
-    // removeAttribute instead of src="" avoids a bogus file:/// request
     modalImg.removeAttribute("src");
     setBusy(false);
     cityModal.close();
+    playMusic(MAP_TRACK);
   }
 
   function openBattle(city) {
@@ -549,6 +600,7 @@ else {
     }
 
     cityModal.showModal();
+    playBattleMusic();
   }
 
   // Battle: lunge at the enemy, enemy shakes, HP goes down
@@ -655,13 +707,20 @@ else {
     closeBattle();
   });
 
-  // Feed: the creature drops a baseball bat (Helsinki) and the encounter ends
+  // Feed: requires and consumes 1 bread, drops a baseball bat in Helsinki, and ends the encounter
   document.querySelector("#feedBtn").addEventListener("click", async () => {
     if (battleBusy) return;
+
+    if (!hasItem(BREAD.id, 1)) {
+      battleLog.textContent = "You don't have any bread left to feed it!";
+      return;
+    }
+
     setBusy(true);
+    removeItem(BREAD.id, 1);
 
     battleLog.textContent =
-      "You offered some food. The creature happily eats it!";
+      "You offered some bread. The creature happily eats it!";
 
     await enemyEl
       .animate(

@@ -1,4 +1,4 @@
-# [Game Title]
+# Title
 
 A browser-based adventure game set on a map of Finland. You travel north from Helsinki to Haaparanta on the Swedish border, meet a person in every city, and decide whether to fight it, feed it, or run. How you treat the people decides which ending you get.
 

@@ -326,66 +326,91 @@ else {
     updatePlayerHpUI();
 
     const BASEBALL_BAT = {
-      id: "baseball-bat",
-      name: "Baseball bat",
-      label: "Bat",
-      damage: 10,
-      uses: 15,
-      type: "dmg"
+
+        id: "baseball-bat",
+        name: "Baseball bat",
+        label: "Bat",
+        damage: 10,
+        uses: 15,
+        type: "dmg"
+
     };
 
     const VASE = {
-      id:"vase",
-      name: "Vase",
-      label: "Vase",
-      damage: 30,
-      uses: 1,
-      type: "dmg"
+      
+        id:"vase",
+        name: "Vase",
+        label: "Vase",
+        damage: 30,
+        uses: 1,
+        type: "dmg"
+
     }
 
     const HAMMER = {
-      id:"hammer",
-      name: "Hammer",
-      label: "Hammer",
-      damage: 25,
-      uses: 10,
-      type: "dmg"
+
+        id:"hammer",
+        name: "Hammer",
+        label: "Hammer",
+        damage: 25,
+        uses: 10,
+        type: "dmg"
+
     }
 
     const BATON = {
-      id:"baton",
-      name: "Baton",
-      label: "Baton",
-      damage: 20,
-      uses: 40,
-      type: "dmg"
+
+        id:"baton",
+        name: "Baton",
+        label: "Baton",
+        damage: 20,
+        uses: 40,
+        type: "dmg"
+
     }
 
     const APPLE = {
-      id:"apple",
-      name: "Apple",
-      label: "Apple",
-      damage: 25,
-      uses: 1,
-      type: "heal"
+
+        id:"apple",
+        name: "Apple",
+        label: "Apple",
+        damage: 25,
+        uses: 1,
+        type: "heal"
+
     }
 
     const SANDWICH = {
-      id:"sandwich",
-      name: "SandW",
-      label: "SandW",
-      damage: 15,
-      uses: 1,
-      type: "heal"
+
+        id:"sandwich",
+        name: "SandW",
+        label: "SandW",
+        damage: 15,
+        uses: 1,
+        type: "heal"
+
     }
 
     const CANDY = {
-      id:"candy",
-      name: "Candy",
-      label: "Candy",
-      damage: 5,
-      uses: 1,
-      type: "heal"
+
+        id:"candy",
+        name: "Candy",
+        label: "Candy",
+        damage: 5,
+        uses: 1,
+        type: "heal"
+
+    }
+
+    const SALMIAKKI = {
+
+        id:"salmiakki",
+        name: "Salmiakki",
+        label: "Salmiakki",
+        damage: 100000,
+        uses: 1,
+        type: "heal"
+        
     }
 
     let currentCity = null; // set whenever the battle dialog opens
@@ -1148,9 +1173,21 @@ else {
       };
 
       if (currentCity && currentCity.name === "Haaparanta") {
+          let { kills, spared } = getStats();
 
-          addItem(SALMIAKKI);
-          battleLog.textContent = "It gave you a piece of glorious salmiakki! Added to your inventory.";
+          if(kills === 0) {
+
+              addItem(SALMIAKKI);
+              battleLog.textContent = "It gave you a piece of glorious salmiakki! It magically jumped into your inventory!";
+              await wait(2500);
+
+          }
+          
+          else {
+
+              battleLog.textContent = "It gives you a spiteful look and runs off.";
+
+          };
 
       };
 
@@ -1375,7 +1412,8 @@ else {
       "baton": BATON,
       "apple": APPLE,
       "sandwich": SANDWICH,
-      "candy": CANDY
+      "candy": CANDY,
+      "salmiakki": SALMIAKKI
     };
 
     async function consumeItemUse(itemId) {

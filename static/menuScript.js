@@ -38,7 +38,6 @@ const saveList = document.getElementById("saveList");
 
 document.getElementById("closeLoad")?.addEventListener("click", () => loadModal.close());
 document.querySelector("#loadGame")?.addEventListener("click", async () => {
-  saveList.innerHTML = "<p>Loading saves...</p>";
   loadModal.showModal();
 
   try {

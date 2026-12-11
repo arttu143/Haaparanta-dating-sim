@@ -6,7 +6,7 @@ from pathlib import Path
 # and send_from_directory safely serves files from a chosen folder.
 from flask import Flask, jsonify, redirect, request, send_from_directory
 from werkzeug.utils import secure_filename
-from pythonFiles import player, room, item, enemy, cities
+from pythonFiles import player, cities
 
 # Bind to all interfaces so Render can route traffic to the web process.
 HOST = "0.0.0.0"
@@ -108,10 +108,10 @@ def save_game():
 
         if isinstance(data.get("currentRoom"), str):
             player.p.currentRoom = data["currentRoom"]
+        if isinstance(data.get("health"), (int, float)):
+            player.p.health = int(data["health"])
         if isinstance(data.get("outcomes"), dict):
             player.p.outcomes = data["outcomes"]
-        if isinstance(data.get("batDropped"), bool):
-            player.p.batDropped = data["batDropped"]
         if isinstance(data.get("items"), list):
             player.p.inventory = data["items"]
 
@@ -165,7 +165,6 @@ def load_game():
                 "money": player.p.money,
                 "currentRoom": current_room,
                 "outcomes": player.p.outcomes,
-                "batDropped": player.p.batDropped,
                 "items": serializable_items,
             },
         })

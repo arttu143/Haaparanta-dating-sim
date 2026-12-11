@@ -916,3 +916,37 @@ body {
   box-shadow: 0 0 8px rgba(46, 125, 50, 0.55);
   font-weight: 700;
 }
+
+/* ---------- Sound checkbox with icon ---------- */
+
+.sound input#sound {
+  appearance: none;
+  display: inline-grid;   /* was grid — that's what pushed it to the next line */
+  width: 32px;
+  height: 32px;
+  place-content: center;
+  cursor: pointer;
+  vertical-align: middle;  /* aligns it nicely against the slider and label */
+  margin-left: 8px;
+}
+
+.sound input#sound:focus-visible {
+  outline: 2px solid #6d4aff;
+}
+
+.sound input#sound::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  background-size: 60%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.sound input#sound:not(:checked)::before {
+  background-image: url("/static/img/muted.png");
+}
+
+.sound input#sound:checked::before {
+  background-image: url("/static/img/volume.png");
+}

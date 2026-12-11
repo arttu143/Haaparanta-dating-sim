@@ -16,23 +16,82 @@ document.querySelectorAll(".closeBtn").forEach((btn) => {
 
 });
 
-// ---------- Sound setting ----------
-// Remembered between pages and reloads. Play every sound through playSound()
-// so the Settings checkbox always applies.
+// ---------- Sound & Music setting ----------
 const soundToggle = document.querySelector("#sound");
 
 soundToggle.checked = localStorage.getItem("soundEnabled") !== "false";
 
+const MAP_TRACK = "/static/sfx/map.mp3";
+const BATTLE_TRACKS = ["/static/sfx/battle1.mp3", "/static/sfx/battle2.mp3"];
+
+const bgm = new Audio();
+bgm.loop = true;
+let currentTrack = "";
+
+function playMusic(src) {
+  if (currentTrack !== src) {
+    currentTrack = src;
+    bgm.src = src;
+  }
+  if (!soundToggle.checked) {
+    bgm.pause();
+    return;
+  }
+  bgm.play().catch(() => {
+    // Browser blocked autoplay before user interaction; retry on first click/keypress
+    const unlock = () => {
+      if (soundToggle.checked && currentTrack) {
+        bgm.play().catch(() => {});
+      }
+      document.removeEventListener("pointerdown", unlock);
+      document.removeEventListener("keydown", unlock);
+    };
+    document.addEventListener("pointerdown", unlock, { once: true });
+    document.addEventListener("keydown", unlock, { once: true });
+  });
+}
+
+function playBattleMusic() {
+  const track =
+    BATTLE_TRACKS[Math.floor(Math.random() * BATTLE_TRACKS.length)];
+  playMusic(track);
+}
+
 soundToggle.addEventListener("change", () => {
+  localStorage.setItem("soundEnabled", soundToggle.checked);
+  if (soundToggle.checked && currentTrack) {
+    bgm.play().catch(() => {});
+  } else {
+    bgm.pause();
+  }
+});
 
-    localStorage.setItem("soundEnabled", soundToggle.checked);
+// ---------- Music volume setting ----------
+const volumeSlider = document.querySelector("#musicVolume");
+const volumeLabel = document.querySelector("#musicVolumeLabel");
 
+function updateVolumeLabel() {
+  volumeLabel.textContent = `${volumeSlider.value}%`;
+}
+
+volumeSlider.value = localStorage.getItem("musicVolume") ?? "50";
+bgm.volume = Number(volumeSlider.value) / 100;
+updateVolumeLabel();
+
+volumeSlider.addEventListener("input", () => {
+  const vol = Number(volumeSlider.value) / 100;
+  bgm.volume = vol;
+  localStorage.setItem("musicVolume", volumeSlider.value);
+
+  if (volumeLabel) {
+    volumeLabel.textContent = `${volumeSlider.value}%`;
+  }
 });
 
 // ---------- Fullscreen setting ----------
 const fullscreenToggle = document.querySelector("#fullscreen");
 
-const mapCont = document.querySelector(".mapContainer")
+const mapCont = document.querySelector(".mapContainer");
 
 fullscreenToggle.addEventListener("change", async () => {
 
@@ -65,7 +124,6 @@ fullscreenToggle.addEventListener("change", async () => {
 
 });
 
-// Keep the checkbox in sync if the user leaves fullscreen with Esc/F11.
 document.addEventListener("fullscreenchange", () => {
 
     fullscreenToggle.checked = !!document.fullscreenElement;

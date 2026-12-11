@@ -1,281 +1,999 @@
+:root {
+  --inv-paper: #14111f;
+  --inv-ink: #ece8fb;
+  --inv-line: #3b3557;
+  --inv-slot: #201b36;
+  --inv-accent: #7c5cff;
+  --inv-accent-2: #2ee6c8;
+  --radius: 12px;
+}
+
+/* Camera controls and hud stylings */
+.camera {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  scrollbar-width: none;
+  display: flex;
+}
+
+.hud {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  gap: 12px;
+  z-index: 30;
+
+  justify-content: space-between;
+}
+.hud {
+  pointer-events: none;
+}
+
+.hud dialog {
+  pointer-events: auto;
+}
+
+.hud h1 {
+  color: var(--inv-ink);
+}
+
+.hud .button-2 {
+  background-color: var(--inv-paper);
+  border: 2px solid var(--inv-line);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(124, 92, 255, 0.25);
+}
+
+.hudHp {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 200px;
+  padding: 8px 12px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-line);
+  border-radius: var(--radius);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(124, 92, 255, 0.2);
+  font-family:
+    "Space Grotesk", "Haas Grot Text R Web", "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hudHpLabel {
+  display: flex;
+  justify-content: space-between;
+}
+
+.hudHpBar {
+  height: 8px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: var(--inv-slot);
+  border: 2px solid var(--inv-line);
+  border-radius: 999px;
+}
+
+#hudPlayerHpFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--inv-accent-2);
+  border-radius: 999px;
+  transition: width 300ms ease-out;
+}
+
 .mapContainer {
-
-    position: relative;
-    display: block;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0;
-    container-type: inline-size;
-    overflow: hidden;
-
+  position: relative;
+  display: block;
+  width: 70vw;
+  max-width: none;
+  padding: 0;
+  margin: auto;
 }
 
 .mapImg {
-
-    position: relative;
-    width: 100%;
-    height: auto;
-
+  position: relative;
+  width: 100%;
+  height: auto;
 }
 
 .cityPin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  background-color: #ff3ea5;
+  border: 2px solid #f0edff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 62, 165, 0.6);
+  cursor: pointer;
+}
+.cityPin.cleared {
+  background-color: #6b6488;
+  box-shadow: 0 0 8px rgba(107, 100, 136, 0.5);
+  cursor: pointer;
+}
 
-    position: absolute;
-    transform: translate(-50%, -50%); 
-    width: 14px;
-    height: 14px;
-    padding: 0;
-    background-color: #15ff00;
-    border: 2px solid white;
-    border-radius: 50%;
-    cursor: pointer;
+.cityPin.locked {
+  background-color: #2c283f;
+  border-color: #565078;
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .tooltip {
-    
-    display: none;
-    position: absolute;
-    bottom: 140%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #ffffff;
-    color: #000000;
-    padding: 4px 8px;
-    border-radius: 4px;
-    white-space: nowrap;
-    pointer-events: none;
-
-}
-
-.cityPin:hover .tooltip {
-
-    display: block;
-
+  display: block;
+  position: absolute;
+  bottom: 140%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0c0a14;
+  color: #f0edff;
+  border: 1px solid var(--inv-line);
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 dialog[open] {
-
-    opacity: 1;
-
+  opacity: 1;
 }
 
 .modal {
-
-    border: none;
-    border-radius: 8px;
-    padding: 0;
-    width: 70vw;
-    height: 70vh;
-    overflow-y: auto;
-
+  width: min(94vw, 1280px);
+  height: 82vh;
+  padding: 0;
+  border: 1px solid var(--inv-line);
+  overflow: hidden;
+  border-radius: var(--radius);
 }
 
 .modal::backdrop {
-
-    background: rgba(46, 150, 35, 0.5);
-
+  background: rgba(8, 6, 16, 0.65);
 }
 
 .modalContent {
-
-    position: absolute;
-    width: 100%;
-    height: 100%;
-
+  position: absolute;
+  width: 100%;
+  height: 100%;
 }
 
 #modalImg {
-
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: fill;
-
-}
-
-#invBtn, #menuBtn {
-
-    position: fixed;
-    bottom: 24px;
-    width: 130px;
-    height: 44px;
-    z-index: 20;
-    appearance: none;
-    -webkit-appearance: none;
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background-color: #7cab7a;
-    color: #000000;
-    font-size: 16px;
-    line-height: 1;
-    border-radius: 6px;
-    border: 2px solid #333;
-    cursor: pointer;
-
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% - 360px);
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
 }
 
 #invBtn {
-
-    right: 24px;
-
+  right: 24px;
 }
 
 #menuBtn {
-
-    left: 24px;
-
+  left: 24px;
 }
 
-#invBtn, #menuBtn span {
-    display: block;
-    line-height: 1;
-    white-space: nowrap;
+#invBtn,
+#menuBtn span {
+  display: block;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 #playerPin {
-
-    position: absolute;
-    transform: translate(-50%, -50%); 
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    background-color: #ff0000;
-    border: 2px solid white;
-    border-radius: 50%;
-    cursor: pointer;
-    pointer-events: none;
-    z-index: 10;
-    transition: left 0.8s ease-in-out, top 0.8s ease-in-out;
-
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background-color: #2ee6c8;
+  border: 2px solid #f0edff;
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgba(46, 230, 200, 0.7);
+  cursor: pointer;
+  pointer-events: none;
+  z-index: 10;
+  transition:
+    left 0.8s ease-in-out,
+    top 0.8s ease-in-out;
 }
 
-.invModal {
-
-    position: fixed;
-    left: 67%;
-    width: 30vw;
-    height: 70vw;
-    border-radius: 8px;
-    overflow: hidden;
-    z-index: 20;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-
+.menuModal {
+  color: var(--inv-ink);
+  position: fixed;
+  top: 5%;
+  width: 20%;
+  height: 40%;
+  border: 2px solid var(--inv-line);
+  border-radius: 14px;
+  overflow: hidden;
+  z-index: 20;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(124, 92, 255, 0.2);
 }
 
-#invImg {
-
-    display: block;
-    width: 100%;
-    height: 100%;
-
+.title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 1vh;
+  font-family: "Space Grotesk", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.08em;
 }
 
-.invModal .closeBtn {
-
-    top: 4%;
-    right: 4%;
-    width: 16%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    font-size: clamp(12px, 1.5vw, 20px);
-
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .closeBtn {
-
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 10;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: rgba(112, 112, 112, 0.6);
-    color: #ff0000;
-    border: none;
-    font-size: 20px;
-    line-height: 1;
-    cursor: pointer;
-
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  border-radius: 50%;
 }
 
 .closeBtn:hover {
-
-    background: rgba(0, 0, 0, 0.85);
-
+  background: rgba(236, 232, 251, 0.12);
 }
 
-/*temp menu css*/
-.menuModal {
-
-    position: fixed;
-    top: 5%;
-    width: 20%;
-    height: 40%;
-    
-    border-radius: 8px;
-    overflow: hidden;
-    z-index: 20;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-    
+.button-2 {
+  background-color: rgba(124, 92, 255, 0.08);
+  border-radius: 10px;
+  border: 1px solid var(--inv-line);
+  color: var(--inv-ink);
+  cursor: pointer;
+  display: inline-block;
+  font-family:
+    "Space Grotesk", "Haas Grot Text R Web", "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 10px 12px;
+  text-align: center;
+  transition: all 200ms;
+  vertical-align: baseline;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  width: 160px;
 }
 
-/*temp settings css*/
-.settingsModal {
-
-    position: fixed;
-    top: 5%;
-    width: 20%;
-    height: 40%;
-    
-    border-radius: 8px;
-    overflow: hidden;
-    z-index: 20;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-
-}
-
-/*temp inv css*/
-.invGrid {
-
-    display: grid;
-    grid-template-columns: auto auto auto;
-    padding: 10px
-
-}
-.invGrid div {
-
-  border: 1px solid black;
-  width: auto;
-  aspect-ratio: 1/1;
-  font-size: 30px;
-
+.button-2:hover {
+  background-color: rgba(124, 92, 255, 0.22);
+  border-color: var(--inv-accent);
 }
 
 /*temp character css*/
 .character {
-    display: block;
-    position: absolute;
-    width: 15%;
-    height: auto;
-    z-index: 1;
-    bottom: 10%;
-    left: 10%;
+  display: block;
+  position: absolute;
+  width: 15%;
+  height: auto;
+  z-index: 1;
+  bottom: 20%; /* raised to make room for the battle buttons */
+  left: 10%;
 }
 
 /*temp enemy css*/
 .enemy {
-    display: block;
-    position: absolute;
-    width: 15%;
-    height: auto;
-    z-index: 1;
-    top: 10%;
+  display: block;
+  position: absolute;
+  width: 15%;
+  height: auto;
+  z-index: 1;
+  top: 10%;
+  right: calc(360px + 10%);
+}
+/* inventory neowneo */
+.invModal {
+  position: fixed;
+  top: 5%;
+  right: 2vw;
+  left: auto;
+  width: clamp(260px, 30vw, 380px);
+  height: auto;
+  max-height: 90vh;
+  padding: 20px;
+  overflow-y: auto;
+  z-index: 20;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-line);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(124, 92, 255, 0.2);
+}
+
+.invModal[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: menuIn 160ms ease-out;
+}
+
+.invModal h1 {
+  margin: 0;
+  padding-right: 40px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.invModal .closeBtn {
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--inv-ink);
+}
+
+.invModal .closeBtn:hover {
+  background: var(--inv-line);
+  color: #ffffff;
+}
+
+.invGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 0;
+  height: 90%;
+}
+
+.invGrid > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: auto;
+  min-width: 0;
+  padding: 6px 6px 14px;
+  font-size: clamp(12px, 1.1vw, 16px);
+  line-height: 1.15;
+  text-align: center;
+  word-break: break-word;
+  overflow: hidden;
+  background: var(--inv-slot);
+  border: 1px solid var(--inv-line);
+  border-radius: 10px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition:
+    transform 120ms,
+    box-shadow 120ms;
+}
+
+.invGrid > div:empty {
+  border-color: var(--inv-line);
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
+  cursor: default;
+}
+
+.invGrid > div:not(:empty):hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.35),
+    0 4px 12px rgba(124, 92, 255, 0.3);
+}
+
+.invGrid > div.selected,
+.invGrid > div.equipped {
+  box-shadow:
+    0 0 0 2px var(--inv-paper),
+    0 0 0 4px var(--inv-accent-2);
+}
+
+/* stack count: set data-qty on a slot */
+.invGrid > div[data-qty]::after {
+  content: attr(data-qty);
+  position: absolute;
+  right: 6px;
+  bottom: 3px;
+  font-family:
+    "Space Grotesk", "Haas Grot Text R Web", "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--inv-accent-2);
+}
+
+.invGrid img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* temp battle inventory css based on old inv css */
+.invBattle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 360px;
+  box-sizing: border-box;
+  padding: 20px;
+  overflow-y: auto;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border-left: 2px solid var(--inv-line);
+  border-radius: 0 8px 8px 0;
+  z-index: 2;
+}
+
+.invBattle h1 {
+  margin: 0;
+  padding-right: 40px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.hud .button-2 {
+  pointer-events: auto;
+}
+
+/* Mobile: battle inventory goes under the modal image */
+@media (max-width: 700px) {
+  .modal {
+    height: 92vh;
+  }
+
+  #modalImg {
+    width: 100%;
+    height: 45%;
+    object-fit: cover;
+  }
+
+  .invBattle {
+    top: 45%;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55%;
+    border-left: none;
+    border-top: 2px solid var(--inv-line);
+    border-radius: 0 0 8px 8px;
+  }
+
+  /* enemy was offset by the 360px sidebar — reset it on mobile */
+  .enemy {
     right: 10%;
+  }
+
+  .character {
+    bottom: calc(55% + 110px);
+  }
+}
+
+/* Shared look for all three modals */
+.menuModal,
+.settingsModal {
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-line);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(124, 92, 255, 0.2);
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+.menuModal[open],
+.settingsModal[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  animation: menuIn 160ms ease-out;
+}
+
+.menuModal {
+  width: clamp(260px, 30vw, 40px);
+  height: clamp(110px, 30vw, 40px);
+}
+
+.settingsModal {
+  width: clamp(280px, 34vw, 420px);
+}
+
+/* Headings */
+.menuModal h1,
+.settingsModal h1 {
+  margin: 0;
+  padding-right: 40px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  align-items: center;
+  padding: 15px;
+}
+
+/* Close button */
+.menuModal .closeBtn,
+.settingsModal .closeBtn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--inv-ink);
+}
+
+.menuModal .closeBtn:hover,
+.settingsModal .closeBtn:hover {
+  background: var(--inv-line);
+  color: #ffffff;
+}
+
+.menuModal::backdrop,
+.settingsModal::backdrop {
+  background: rgba(8, 6, 16, 0.55);
+}
+
+.settingsModal .sound,
+.settingsModal .fullscreen,
+.settingsModal .palette {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family:
+    "Space Grotesk", "Haas Grot Text R Web", "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+  font-size: 14px;
+}
+
+.settingsModal .palette p {
+  margin: 0;
+}
+
+body {
+  background-color: #08070d;
+}
+
+.settingsModal input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--inv-accent);
+}
+
+.settingsModal select {
+  font: inherit;
+  padding: 6px 8px;
+  color: var(--inv-ink);
+  background: var(--inv-slot);
+  border: 2px solid var(--inv-line);
+  border-radius: 10px;
+}
+
+/* ---------- Battle: entrance animations ---------- */
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-160%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(160%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes idleBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes riseIn {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Plays every time the battle dialog opens, once the dialog itself has faded in */
+.modal[open] .character {
+  animation:
+    slideInLeft 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 200ms both,
+    idleBob 2.4s ease-in-out 800ms infinite;
+}
+
+.modal[open] .enemy {
+  animation:
+    slideInRight 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 350ms both,
+    idleBob 2.4s ease-in-out 1s infinite reverse;
+}
+
+.modal[open] .battleUI,
+.modal[open] .enemyHp {
+  animation: riseIn 400ms ease-out 900ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal[open] .character,
+  .modal[open] .enemy,
+  .modal[open] .battleUI,
+  .modal[open] .enemyHp {
+    animation: none;
+  }
+}
+
+/* ---------- Battle: HP bar, message log and action buttons ---------- */
+
+.enemyHp {
+  position: absolute;
+  top: 2%;
+  right: 29%;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 200px;
+  padding: 8px 12px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-line);
+  border-radius: var(--radius);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(255, 62, 165, 0.2);
+  font-family:
+    "Space Grotesk", "Haas Grot Text R Web", "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+  font-size: 12px;
+}
+
+.enemyHpLabel {
+  display: flex;
+  justify-content: space-between;
+}
+
+.enemyHpBar {
+  height: 8px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: var(--inv-slot);
+  border: 2px solid var(--inv-line);
+  border-radius: 999px;
+}
+
+#enemyHpFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ff3ea5;
+  border-radius: 999px;
+  transition: width 300ms ease-out;
+}
+
+.playerHp {
+  position: absolute;
+  bottom: 2%;
+  left: 1%;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 200px;
+  padding: 8px 12px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-line);
+  border-radius: var(--radius);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(46, 230, 200, 0.2);
+  font-family:
+    "Space Grotesk", "Haas Grot Text R Web", "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+  font-size: 12px;
+}
+
+.playerHpLabel {
+  display: flex;
+  justify-content: space-between;
+}
+
+.playerHpBar {
+  height: 8px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: var(--inv-slot);
+  border: 2px solid var(--inv-line);
+  border-radius: 999px;
+}
+
+#playerHpFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--inv-accent-2);
+  border-radius: 999px;
+  transition: width 300ms ease-out;
+}
+
+.battleUI {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 3;
+  box-sizing: border-box;
+  width: calc(100% - 360px);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.battleLog {
+  margin: 0;
+  min-width: 240px;
+  padding: 8px 14px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-line);
+  border-radius: var(--radius);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(124, 92, 255, 0.15);
+  font-family:
+    "Space Grotesk", "Haas Grot Text R Web", "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+  font-size: 14px;
+  text-align: center;
+}
+
+.battleActions {
+  display: flex;
+  gap: 12px;
+}
+
+.battleBtn {
+  width: 130px;
+  padding: 10px 12px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-line);
+  border-radius: 10px;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.45),
+    0 0 14px rgba(124, 92, 255, 0.15);
+  font-family:
+    "Space Grotesk", "Haas Grot Text R Web", "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms;
+}
+
+.battleBtn:hover:not(:disabled) {
+  color: #0c0a14;
+  background: var(--inv-accent);
+  border-color: var(--inv-accent);
+  box-shadow: 0 0 20px rgba(124, 92, 255, 0.5);
+}
+
+.battleBtn:disabled {
+  color: rgba(236, 232, 251, 0.35);
+  border-color: var(--inv-line);
+  border-style: dashed;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .battleUI {
+    bottom: 55%;
+    width: 100%;
+  }
+
+  .enemyHp {
+    top: 12px;
+    left: 12px;
+  }
+}
+
+/* ---------- Ending screen ---------- */
+
+.endingModal {
+  width: clamp(280px, 40vw, 460px);
+  padding: 28px 24px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-line);
+  border-radius: 14px;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.5),
+    0 0 32px rgba(124, 92, 255, 0.25);
+  text-align: center;
+}
+
+.endingModal[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: menuIn 160ms ease-out;
+}
+
+.endingModal::backdrop {
+  background: rgba(8, 6, 16, 0.7);
+}
+
+.endingModal h1 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.endingModal p {
+  margin: 0;
+  font-family:
+    "Space Grotesk", "Haas Grot Text R Web", "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.endingModal .endingStats {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.endingBtn {
+  width: 160px;
+  margin-top: 6px;
+  padding: 10px 12px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-line);
+  border-radius: 10px;
+  font-family:
+    "Space Grotesk", "Haas Grot Text R Web", "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms;
+}
+
+.endingBtn:hover {
+  color: #0c0a14;
+  background: var(--inv-accent-2);
+  border-color: var(--inv-accent-2);
+}
+
+.travelToast {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #17142a;
+  color: #ece8fb;
+  border: 1px solid var(--inv-line);
+  padding: 8px 16px;
+  border-radius: 8px;
+  z-index: 999;
+}
+
+.slot.equipped {
+  border: 2px solid var(--inv-accent-2);
+  background-color: rgba(46, 230, 200, 0.12);
+  box-shadow: 0 0 10px rgba(46, 230, 200, 0.5);
+  font-weight: 700;
+}
+
+/* ---------- Sound checkbox with icon ---------- */
+
+.sound input#sound {
+  appearance: none;
+  display: inline-grid; /* keeps it on one line with the label */
+  width: 32px;
+  height: 32px;
+  place-content: center;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+.sound input#sound:focus-visible {
+  outline: 2px solid var(--inv-accent-2);
+}
+
+.sound input#sound::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  background-size: 60%;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.sound input#sound:not(:checked)::before {
+  background-image: url("/static/img/muted.png");
+}
+
+.sound input#sound:checked::before {
+  background-image: url("/static/img/volume.png");
 }

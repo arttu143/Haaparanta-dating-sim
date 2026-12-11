@@ -101,11 +101,11 @@ project/
 
 | Area | Responsible |
 |---|---|
-| Game concept, story and endings | Petri |
-| Main menu, settings and name entry | Eero |
-| Map, city pins and travel | Eero |
-| Encounter screen, animations and battle logic | Miska |
-| Inventory and items | Miska |
-| Backend (Flask routes) | Petri |
+| Game concept, story and endings | Petri, Eero |
+| Main menu, settings and name entry | Miska |
+| Map, city pins and travel | Miska, Eero |
+| Encounter screen, animations and battle logic | Miska, Eero |
+| Inventory and items | Miska, Eero |
+| Backend (Flask routes) | Petri, Eero |
 | Artwork, images and sound | Arttu |
 | Testing, documentation and README | Arttu |

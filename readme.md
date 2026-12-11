@@ -1,4 +1,4 @@
-# Title
+# Haaparannan hunsvotit
 
 A browser-based adventure game set on a map of Finland. You travel north from Helsinki to Haaparanta on the Swedish border, meet a person in every city, and decide whether to fight it, feed it, or run. How you treat the people decides which ending you get.
 
@@ -44,7 +44,7 @@ A browser-based adventure game set on a map of Finland. You travel north from He
 | [Arttu Piiroinen] | [CSS, Artwork] |
 | [Miska Lohikoski] | [HTML] |
 | [Eero Heinonen] | [JS] |
-| [Petri Kettunen] | [Pyhton] |
+| [Petri Kettunen] | [Python] |
 
 ## 4. Technologies used
 

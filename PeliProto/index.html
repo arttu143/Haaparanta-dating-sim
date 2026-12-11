@@ -20,12 +20,6 @@
           &times;
         </button>
 
-        <h1 class="title">Title</h1>
-
-        <button type="button" class="button-2 newgame">New Game</button>
-
-        <button type="button" class="button-2 loadgame">Load Game</button>
-
         <button type="button" class="button-2 options">Options</button>
 
         <button type="button" class="button-2 mainMenuBTN">Menu</button>
@@ -77,6 +71,15 @@
       </dialog>
 
       <button id="menuBtn" class="button-2">Menu</button>
+      <div class="hudHp">
+        <div class="hudHpLabel">
+          <span>HP</span>
+          <span id="hudPlayerHpText">100 / 100</span>
+        </div>
+        <div class="hudHpBar">
+          <span id="hudPlayerHpFill"></span>
+        </div>
+      </div>
       <button id="invBtn" class="button-2">Inventory</button>
     </div>
 
@@ -97,6 +100,12 @@
               </div>
               <div class="enemyHpBar"><span id="enemyHpFill"></span></div>
             </div>
+            <div class="playerHp">
+              <div class="playerHpLabel">
+                <span>Player</span><span id="playerHpText">100 / 100</span>
+              </div>
+              <div class="playerHpBar"><span id="playerHpFill"></span></div>
+            </div>
             <div class="battleUI">
               <p class="battleLog" id="battleLog">A wild creature appears!</p>
               <div class="battleActions">
@@ -104,17 +113,11 @@
                   Battle
                 </button>
                 <button type="button" class="battleBtn" id="runBtn">Run</button>
-                <button type="button" class="battleBtn" id="feedBtn">
-                  Feed
-                </button>
               </div>
             </div>
             <div class="invBattle">
               <h1>Inventory</h1>
               <div class="invGrid" id="invGrid">
-                <div class="slot"></div>
-                <div class="slot"></div>
-                <div class="slot"></div>
                 <div class="slot"></div>
                 <div class="slot"></div>
                 <div class="slot"></div>

@@ -45,6 +45,45 @@
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }
 
+.hudHp {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 200px;
+  padding: 8px 12px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-ink);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  font-family:
+    "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hudHpLabel {
+  display: flex;
+  justify-content: space-between;
+}
+
+.hudHpBar {
+  height: 8px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: var(--inv-slot);
+  border: 2px solid var(--inv-ink);
+  border-radius: 6px;
+}
+
+#hudPlayerHpFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--inv-ink);
+  transition: width 300ms ease-out;
+}
+
 .mapContainer {
   position: relative;
   display: block;
@@ -327,11 +366,19 @@ dialog[open] {
 
 .invGrid > div {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   height: 100%;
   width: auto;
-  font-size: 30px;
+  min-width: 0;
+  padding: 6px 6px 14px;
+  font-size: clamp(12px, 1.1vw, 16px);
+  line-height: 1.15;
+  text-align: center;
+  word-break: break-word;
+  overflow: hidden;
   background: var(--inv-slot);
   border: 2px solid var(--inv-ink);
   border-radius: 8px;
@@ -357,7 +404,8 @@ dialog[open] {
     0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.invGrid > div.selected {
+.invGrid > div.selected,
+.invGrid > div.equipped {
   box-shadow:
     0 0 0 2px var(--inv-paper),
     0 0 0 4px var(--inv-ink);
@@ -470,7 +518,8 @@ dialog[open] {
 }
 
 .menuModal {
-  width: clamp(260px, 30vw, 380px);
+  width: clamp(260px, 30vw, 40px);
+  height: clamp(110px, 30vw, 40px);
 }
 
 .settingsModal {
@@ -629,8 +678,8 @@ body {
 
 .enemyHp {
   position: absolute;
-  top: 16px;
-  left: 16px;
+  top: 2%;
+  right: 29%;
   z-index: 3;
   box-sizing: border-box;
   width: 200px;
@@ -660,6 +709,46 @@ body {
 }
 
 #enemyHpFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--inv-ink);
+  transition: width 300ms ease-out;
+}
+
+.playerHp {
+  position: absolute;
+  bottom: 2%;
+  left: 1%;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 200px;
+  padding: 8px 12px;
+  color: var(--inv-ink);
+  background: var(--inv-paper);
+  border: 2px solid var(--inv-ink);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  font-family:
+    "Haas Grot Text R Web", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12px;
+}
+
+.playerHpLabel {
+  display: flex;
+  justify-content: space-between;
+}
+
+.playerHpBar {
+  height: 8px;
+  margin-top: 6px;
+  overflow: hidden;
+  background: var(--inv-slot);
+  border: 2px solid var(--inv-ink);
+  border-radius: 6px;
+}
+
+#playerHpFill {
   display: block;
   width: 100%;
   height: 100%;

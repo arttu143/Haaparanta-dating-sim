@@ -29,7 +29,6 @@ class Player:
         self.health = health
         self.money = money
         self.outcomes = {}
-        self.batDropped = False
 
     #Save the player data using pickle
     def saveData(self):
@@ -44,7 +43,6 @@ class Player:
             "HP": self.health,
             "Money": self.money,
             "Outcomes": self.outcomes,
-            "BatDropped": self.batDropped
         }
         # Write the player data and let storage errors reach the caller.
         with savepath.open("wb") as saveFile:
@@ -66,7 +64,6 @@ class Player:
             self.health = self.loadFile["HP"]
             self.money = self.loadFile["Money"]
             self.outcomes = self.loadFile.get("Outcomes", {})
-            self.batDropped = self.loadFile.get("BatDropped", False)
             return self.loadFile
         #Error handling if file does not exist, or if there is another error
         except FileNotFoundError:

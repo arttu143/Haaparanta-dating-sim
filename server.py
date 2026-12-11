@@ -24,8 +24,7 @@ app = Flask(__name__)
 # Register the website's root URL as a route.
 @app.get("/")
 def root():
-    # Send users visiting "/" to the actual game page.
-    return redirect("/PeliProto/")
+    return redirect("/PeliProto/mainmenu.html")
 
 
 # Register the URL that serves the game's main HTML file.

@@ -85,7 +85,6 @@ project/
 ├── pythonFiles/
 │   ├── enemy.py
 │   ├── player.py
-│   ├── room.py
 │   └── item.py
 └── static/
     ├── menuStyle.css
